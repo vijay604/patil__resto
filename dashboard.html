@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Customer Dashboard - Patil Resto</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #b83227;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            color: #b83227;
+        }
+
+        .details {
+            line-height: 2;
+            font-size: 18px;
+        }
+
+        button {
+            background: #b83227;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #8f211a;
+        }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+th {
+    background: #b83227;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #fff0e8;
+}
+
+table button {
+    padding: 8px 12px;
+    background: #b83227;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+table button:hover {
+    background: #8f211a;
+}
+.container {
+    overflow-x: auto;
+}
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Patil Resto</h1>
+        <h2 style="color:white;">Customer Dashboard</h2>
+    </header>
+
+    <div class="container">
+
+        <h2>Welcome!</h2>
+
+        <div class="details">
+            <p><b>Customer ID:</b> <span id="customerId"></span></p>
+
+            <p><b>Name:</b> <span id="customerName"></span></p>
+
+            <p><b>Email:</b> <span id="customerEmail"></span></p>
+        </div>
+
+        <hr>
+
+        <h2>My Previous Orders</h2>
+
+        <table border="1" width="100%" cellpadding="10">
+            <thead>
+
+                <tr>
+                    <th>Order ID</th>
+                    <th>Food Item</th>
+                    <th>Quantity</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+
+                    <th>Order Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="orderTable">
+                <tr>
+                    <td colspan="6">Loading orders...</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <button onclick="goHome()">Back to Home</button>
+
+        <button onclick="logout()">Logout</button>
+        <button onclick="changePassword()">Change Password</button>
+
+    </div>
+
+    <script>
+
+        // Get customer details from localStorage
+
+        let id = localStorage.getItem("customerId");
+        let name = localStorage.getItem("customerName");
+        let email = localStorage.getItem("customerEmail");
+
+        // Display customer details
+
+        if (!id || !name || !email) {
+            window.location.href = "login.html";
+        } else {
+            document.getElementById("customerId").innerHTML = id;
+            document.getElementById("customerName").innerHTML = name;
+            document.getElementById("customerEmail").innerHTML = email;
+
+            loadCustomerOrders(); // Load customer's previous orders
+        }
+
+
+        // Logout function
+
+        function logout() {
+            localStorage.removeItem("customerId");
+            localStorage.removeItem("customerName");
+            localStorage.removeItem("customerEmail");
+
+            window.location.href = "login.html";
+        }
+
+        function loadCustomerOrders() {
+
+            fetch("http://localhost:8080/api/orders/customer/" + id)
+
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Unable to fetch orders");
+                    }
+                    return response.json();
+                })
+
+                .then(orders => {
+
+                    let table = document.getElementById("orderTable");
+
+                    table.innerHTML = "";
+
+                    if (orders.length === 0) {
+                        table.innerHTML =
+                            "<tr><td colspan='6'>No previous orders found!</td></tr>";
+                        return;
+                    }
+
+                    orders.forEach(order => {
+
+
+                        let row = `
+    <tr>
+        <td>${order.id}</td>
+        <td>${order.foodItem}</td>
+        <td>${order.quantity}</td>
+        <td>${order.paymentMethod}</td>
+        <td>${order.status}</td>
+   <td>${order.orderCreated ? new Date(order.orderCreated).toLocaleString("en-IN") : ""}</td>
+        <td>
+            <button onclick="trackOrder(${order.id})">
+                Track Order
+            </button>
+        </td>
+    </tr>
+`;
+
+
+                        table.innerHTML += row;
+                    });
+
+                })
+
+                .catch(error => {
+                    document.getElementById("orderTable").innerHTML =
+                        "<tr><td colspan='6'>Unable to load orders!</td></tr>";
+
+                    console.log(error);
+                });
+        }
+
+        function trackOrder(orderId) {
+            window.location.href = "track-order.html?id=" + orderId;
+        }
+        function goHome() {
+            window.location.href = "index.html";
+        }
+        function changePassword() {
+    window.location.href = "change-password.html";
+}
+    </script>
+
+</body>
+
+</html>

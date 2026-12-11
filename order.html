@@ -1,110 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="style.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,400;0,600;0,700;0,800;0,900;1,300;1,600;1,700;1,800;1,900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.1/css/fontawesome.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
-      integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
 
-    <title>Document</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,400;0,600;0,700;0,800;0,900;1,300;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>Patil Resto - Order</title>
 </head>
+
 <body>
-    <!-- ------navbar------ -->
+
+    <!-- Navbar -->
     <nav class="menu">
-        <img src="./images/images1-removebg-preview.png" alt="">
+        <img src="./images/images1-removebg-preview.png" alt="Patil Resto">
+
         <ul>
-            <li ><a href="index.html">HOME</a></li>
+            <li><a href="index.html">HOME</a></li>
             <li><a href="about.html">ABOUT US</a></li>
             <li><a href="gallery.html">GALLERY</a></li>
             <li><a href="menu.html">MENU</a></li>
             <li><a href="order.html"><b style="color:black">ORDER</b></a></li>
             <li><a href="contact.html">CONTACT</a></li>
-            <li><a href="#"><i class="fa-solid fa-cart-shopping" ></i></a></li>
+            <li><a href="#"><i class="fa-solid fa-cart-shopping"></i></a></li>
         </ul>
     </nav>
 
-   <div class="logg">
-    <div class="loo">
-        <h1>Login Here</h1>
-        <form action="">
-            <p class="hh">Username</p>
-            <input type="text" name="" placeholder="Enter a user name" required>
-            <p class="hh">phone number</p>
-            <input type="number" name="" placeholder="Enter a mobile number" required>
-            <p class="hh">Quantity</p>
-            <input type="email" name="" placeholder="Enter your email" required>
-            <input type="submit" name="" value="Login"><br>
-            
-        </form>
+    <!-- Order Form -->
+    <div class="logg">
+        <div class="loo">
 
-    </div>
+            <h1>Order Here</h1>
 
-   </div>
+            <form id="orderForm">
 
+                <p class="hh">Customer Name</p>
+                <input type="text" id="customerName" readonly placeholder="Enter your name" required>
 
-    <!-- ----footer---- -->
-<section class="footer">
-    <div class="container">
-        <div class="row">
-            <div class="footer-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="#">About us</a></li>
-                    <li><a href="#">our sevice</a></li>
-                    <li><a href="#">privacy</a></li>
-                    <li><a href="#">program</a></li>
-                    
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Get help</h4>
-                <ul>
-                    <li><a href="#">shipping</a></li>
-                    <li><a href="#">returns</a></li>
-                    <li><a href="#">order status</a></li>
-                    <li><a href="#">payement</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Online Shop</h4>
-                <ul>
-                    <li><a href="#">pizza</a></li>
-                    <li><a href="#">burger</a></li>
-                    <li><a href="#">cake</a></li>
-                    <li><a href="#">Noddles</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Follow us</h4>
-                <ul>
-                    <li><a href="#"><i class="fa-brands fa-facebook" style="margin-right: 3px;"></i>face book</a></li>
-                    <li><a href="#"><i class="fa-brands fa-twitter" style="margin-right: 3px;"></i>Twitter</a></li>
-                    <li><a href="#"><i class="fa-brands fa-instagram" style="margin-right: 3px;"></i>Instagram</a></li>
-                    <li><a href="#"><i class="fa-brands fa-youtube" style="margin-right: 3px;"></i>Instagram</a></li>
-                </ul>
-            </div>
+                <p class="hh">Phone Number</p>
+                <input type="tel" id="phone" placeholder="Enter your mobile number" required>
+
+                <p class="hh">Food Item</p>
+
+                <select id="foodItem" required>
+                    <option value="">Select Food</option>
+                    <option value="Pizza">Pizza</option>
+                    <option value="Burger">Burger</option>
+                    <option value="Cake">Cake</option>
+                    <option value="Noodles">Noodles</option>
+                </select>
+
+                <p class="hh">Quantity</p>
+
+                <input type="number" id="quantity" min="1" placeholder="Enter quantity" required>
+
+                <p class="hh">Payment Method</p>
+
+                <select id="paymentMethod" required>
+                    <option value="">Select Payment Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
+                </select>
+
+                <br><br>
+
+                <input type="submit" value="Place Order">
+
+            </form>
+
         </div>
     </div>
-</section>
 
+    <!-- Footer -->
+    <section class="footer">
 
-  
+        <div class="container">
+
+            <div class="row">
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Our service</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Program</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Get help</h4>
+                    <ul>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Order status</a></li>
+                        <li><a href="#">Payment</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Online Shop</h4>
+                    <ul>
+                        <li><a href="#">Pizza</a></li>
+                        <li><a href="#">Burger</a></li>
+                        <li><a href="#">Cake</a></li>
+                        <li><a href="#">Noodles</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Follow us</h4>
+                    <ul>
+                        <li><a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        let customerId = localStorage.getItem("customerId");
+
+        if (!customerId) {
+            alert("Please login before placing an order!");
+            window.location.href = "login.html";
+        }
+
+        document.getElementById("orderForm").addEventListener("submit", function (event) {
+
+            // Prevent page refresh
+            event.preventDefault();
+            let customerId = localStorage.getItem("customerId");
+
+            if (!customerId) {
+                alert("Please login before placing an order!");
+                window.location.href = "login.html";
+                return;
+            }
+
+            // Get customer details
+            let customerName = document.getElementById("customerName").value;
+            let phone = document.getElementById("phone").value;
+            let foodItem = document.getElementById("foodItem").value;
+            let quantity = document.getElementById("quantity").value;
+            let paymentMethod = document.getElementById("paymentMethod").value;
+
+            // Create order object
+            let order = {
+                customerName: customerName,
+                phone: phone,
+                foodItem: foodItem,
+                quantity: parseInt(quantity),
+                paymentMethod: paymentMethod,
+                customerId: Number(customerId)
+            };
+
+            // Send order to Spring Boot
+            fetch("http://localhost:8080/api/orders", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(order)
+
+            })
+
+                .then(response => {
+
+                    if (!response.ok) {
+                        throw new Error("Order could not be placed");
+                    }
+
+                    return response.json();
+
+                })
+
+                .then(data => {
+
+                    alert("Order placed successfully! Your Order ID is: " + data.id);
+
+                    document.getElementById("orderForm").reset();
+
+                })
+
+                .catch(error => {
+
+                    alert("Something went wrong: " + error.message);
+
+                    console.error(error);
+
+                });
+
+        });
+        document.getElementById("customerName").value =
+            localStorage.getItem("customerName");
+    </script>
+
 </body>
+
 </html>

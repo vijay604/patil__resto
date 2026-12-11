@@ -765,3 +765,37 @@ border-bottom: 3px solid black;
     opacity: 1;
   }
   
+
+
+
+/* Restaurant Order Form */
+
+
+/* Fix complete order form background */
+
+.logg .loo {
+    height: auto !important;
+    min-height: auto;
+    padding: 35px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+/* Form spacing */
+
+.logg .loo form {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.logg .loo .hh {
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.logg .loo input[type="text"],
+.logg .loo input[type="tel"],
+.logg .loo input[type="number"],
+.logg .loo select {
+    margin-bottom: 12px;
+}
