@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,6 +20,39 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
     <title>Patil Resto - Order</title>
+
+    <style>
+        .dashboard-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 25px;
+            background: #b83227;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .dashboard-btn:hover {
+            background: #92251d;
+        }
+
+        #successMessage {
+            display: none;
+            text-align: center;
+            background: #fff8f0;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 8px;
+            max-width: 500px;
+        }
+
+        #successMessage h2 {
+            color: #b83227;
+        }
+    </style>
 </head>
 
 <body>
@@ -81,7 +115,29 @@
 
             </form>
 
+            <!-- Back to Dashboard -->
+            <button type="button" class="dashboard-btn" onclick="goToDashboard()">
+                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </button>
+
         </div>
+    </div>
+
+    <!-- Order Success Message -->
+    <div id="successMessage">
+
+        <h2><i class="fa-solid fa-circle-check"></i> Order Placed Successfully!</h2>
+
+        <p id="orderIdMessage"></p>
+
+        <button class="dashboard-btn" onclick="goToDashboard()">
+            Go to My Dashboard
+        </button>
+
+        <button class="dashboard-btn" onclick="goToHome()">
+            Back to Home
+        </button>
+
     </div>
 
     <!-- Footer -->
@@ -106,7 +162,7 @@
                     <ul>
                         <li><a href="#">Shipping</a></li>
                         <li><a href="#">Returns</a></li>
-                        <li><a href="#">Order status</a></li>
+                        <li><a href="dashboard.html">Order status</a></li>
                         <li><a href="#">Payment</a></li>
                     </ul>
                 </div>
@@ -138,22 +194,35 @@
 
     <!-- JavaScript -->
     <script>
+
+        // Check customer login
         let customerId = localStorage.getItem("customerId");
 
         if (!customerId) {
-            alert("Please login before placing an order!");
+
+            alert("Please login or register before placing an order!");
+
             window.location.href = "login.html";
+
         }
 
+        // Display customer name
+        document.getElementById("customerName").value =
+            localStorage.getItem("customerName") || "";
+
+        // Place Order
         document.getElementById("orderForm").addEventListener("submit", function (event) {
 
-            // Prevent page refresh
             event.preventDefault();
+
             let customerId = localStorage.getItem("customerId");
 
             if (!customerId) {
+
                 alert("Please login before placing an order!");
+
                 window.location.href = "login.html";
+
                 return;
             }
 
@@ -175,7 +244,7 @@
             };
 
             // Send order to Spring Boot
-            fetch("http://https://patil-resto-backend.onrender.com/api/orders", {
+            fetch("https://patil-resto-backend.onrender.com/api/orders", {
 
                 method: "POST",
 
@@ -199,9 +268,15 @@
 
                 .then(data => {
 
-                    alert("Order placed successfully! Your Order ID is: " + data.id);
+                    // Show success message
+                    document.getElementById("orderForm").style.display = "none";
 
-                    document.getElementById("orderForm").reset();
+                    document.getElementById("successMessage").style.display = "block";
+
+                    document.getElementById("orderIdMessage").innerText =
+                        "Your Order ID is: " + data.id;
+
+                    alert("Order placed successfully! Your Order ID is: " + data.id);
 
                 })
 
@@ -214,8 +289,21 @@
                 });
 
         });
-        document.getElementById("customerName").value =
-            localStorage.getItem("customerName");
+
+        // Go to Dashboard
+        function goToDashboard() {
+
+            window.location.href = "dashboard.html";
+
+        }
+
+        // Go to Home
+        function goToHome() {
+
+            window.location.href = "index.html";
+
+        }
+
     </script>
 
 </body>

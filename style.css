@@ -799,3 +799,522 @@ border-bottom: 3px solid black;
 .logg .loo select {
     margin-bottom: 12px;
 }
+
+
+/* =====================================
+   PATIL RESTO - MOBILE RESPONSIVENESS
+   ===================================== */
+
+/* Prevent horizontal scrolling */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Tablet and mobile */
+@media screen and (max-width: 768px) {
+
+    /* NAVBAR */
+    .menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        min-height: 60px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5px 10px;
+    }
+
+    .menu img {
+        width: 50px;
+        height: 50px;
+        margin-left: 0;
+    }
+
+    .menu ul {
+        margin-left: 0;
+        padding: 0;
+        gap: 12px;
+        overflow-x: auto;
+        justify-content: flex-start;
+        flex: 1;
+    }
+
+    .menu ul li {
+        margin: 5px;
+        flex-shrink: 0;
+        font-size: 11px;
+    }
+
+    .menu ul li a {
+        letter-spacing: 0;
+    }
+
+    /* BANNER ONE */
+    .id {
+        max-width: 95%;
+        height: auto;
+        padding-top: 85px;
+    }
+
+    .id .banneer_one {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .vi {
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    .vi h1 {
+        font-size: 30px;
+    }
+
+    .vi p {
+        font-size: 14px;
+    }
+
+    .ja img {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        margin: 10px auto;
+        display: block;
+    }
+
+    /* BANNER TWO */
+    .idd {
+        max-width: 95%;
+        height: auto;
+        padding-top: 30px;
+    }
+
+    .idd .banner_two {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .y {
+        width: 100%;
+        margin: 20px 0;
+    }
+
+    .y h1 {
+        font-size: 30px;
+    }
+
+    .pa img {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        margin: 10px auto;
+        display: block;
+    }
+
+    /* FOOD MENU */
+    .main_menu {
+        height: auto;
+        padding: 30px 0;
+    }
+
+    .sub_menu {
+        height: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .types {
+        width: 90%;
+        height: auto;
+    }
+
+    .types img {
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+    }
+
+    .btn_order_zero {
+        position: static;
+        float: none;
+        display: block;
+        width: fit-content;
+        margin: 20px auto;
+    }
+
+    /* GALLERY */
+    .main_gallery {
+        height: auto;
+        padding-bottom: 25px;
+    }
+
+    .sub_gallery {
+        height: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .gallery_types {
+        width: 85%;
+        height: auto;
+    }
+
+    .gallery_types img {
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+    }
+
+    /* FACILITIES */
+    .facilities {
+        width: 90%;
+        margin-top: 40px;
+    }
+
+    .facilities-col {
+        width: 100%;
+    }
+
+    /* TESTIMONIALS */
+    .test-imonials {
+        width: 90%;
+        padding-top: 40px;
+    }
+
+    .test-imonials .row {
+        flex-direction: column;
+    }
+
+    .test-imonials-col {
+        width: 100%;
+        padding: 15px;
+    }
+
+    /* SERVICES */
+    .zz h1,
+    .zz p {
+        margin: 15px auto;
+        text-align: center;
+    }
+
+    .rr {
+        height: auto;
+        max-width: 95%;
+    }
+
+    .sevices_one {
+        height: auto;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .subservices {
+        width: 100%;
+        height: auto;
+    }
+
+    .subservices h2 {
+        margin: 10px 0;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding: 35px 0;
+    }
+
+    .footer-col {
+        width: 50%;
+        margin-bottom: 25px;
+    }
+
+    .footer-col ul li a {
+        padding-left: 0;
+        font-size: 14px;
+    }
+
+    .footer-col ul li a:hover {
+        padding-left: 5px;
+    }
+
+    /* ABOUT PAGE */
+    .about {
+        height: auto;
+        padding: 90px 15px 30px;
+    }
+
+    .about h3 {
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .us {
+        height: auto;
+        flex-direction: column;
+    }
+
+    .ustwo h2 {
+        font-size: 28px;
+        margin: 20px 0;
+        text-align: center;
+    }
+
+    .ustwo p {
+        margin: 10px;
+    }
+
+    .usone img {
+        width: 100%;
+        height: auto;
+        margin: 15px 0;
+    }
+
+    .tt {
+        height: auto;
+    }
+
+    .ttt {
+        width: 95%;
+        height: auto;
+        flex-direction: column;
+    }
+
+    .ttttt h2 {
+        margin: 20px 0;
+        text-align: center;
+        font-size: 28px;
+    }
+
+    .ttttt p {
+        margin: 10px;
+    }
+
+    .tttt img {
+        width: 100%;
+        height: auto;
+    }
+
+    .btn_order_zro {
+        display: block;
+        width: fit-content;
+        margin: 20px auto;
+    }
+
+    /* LOGIN, REGISTER AND ORDER FORMS */
+    .logg {
+        height: auto;
+        min-height: 100vh;
+        padding: 90px 15px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .logg .loo {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        max-width: 380px;
+        height: auto !important;
+        min-height: auto;
+        margin: 15px auto;
+        padding: 25px;
+    }
+
+    .loo input,
+    .loo select {
+        max-width: 100%;
+    }
+
+    /* GALLERY PAGE */
+    .contain {
+        padding: 90px 15px 20px;
+    }
+
+    .contain .headings {
+        width: 95%;
+        padding-bottom: 25px;
+    }
+
+    .contain .headings h3 {
+        font-size: 24px;
+    }
+
+    .contain .boxx {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .contain .boxx .dream {
+        width: 100%;
+    }
+
+    /* CAMPUS / FOOD IMAGES */
+    .campus {
+        width: 95%;
+        padding-top: 90px;
+    }
+
+    .campus h1 {
+        font-size: 30px;
+    }
+
+    .campus .row {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .campus-col {
+        width: 100%;
+    }
+
+    /* TABLES */
+    .tab {
+        height: auto;
+        margin-top: 90px;
+        overflow-x: auto;
+    }
+
+    /* GENERAL ROWS */
+    .row {
+        flex-wrap: wrap;
+    }
+}
+
+/* SMALL MOBILE PHONES */
+@media screen and (max-width: 480px) {
+
+    .menu img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .menu ul {
+        gap: 5px;
+    }
+
+    .menu ul li {
+        margin: 4px;
+        font-size: 9px;
+    }
+
+    .vi h1,
+    .y h1 {
+        font-size: 25px;
+    }
+
+    .main_menu h1,
+    .main_gallery h1 {
+        font-size: 25px;
+    }
+
+    .footer-col {
+        width: 100%;
+        text-align: center;
+    }
+
+    .footer-col h4 {
+        margin-bottom: 15px;
+    }
+
+    .footer-col h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .footer-col ul li a {
+        text-align: center;
+    }
+
+    .logg .loo {
+        padding: 20px;
+    }
+}
+
+
+/* HAMBURGER MENU */
+
+.menu {
+    position: relative;
+    z-index: 1000;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1002;
+    position: relative;
+}
+
+.menu-toggle i {
+    pointer-events: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    .menu {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 15px;
+        position: relative;
+    }
+
+    .menu img {
+        max-height: 50px;
+        width: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu ul {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 10px 0;
+        background: orange;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        overflow: visible;
+        z-index: 1001;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .menu ul.show {
+        display: flex;
+    }
+
+    .menu ul li {
+        width: 100%;
+        text-align: center;
+        margin: 0;
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .menu ul li a {
+        display: block;
+        color: white;
+    }
+
+    .menu ul li a:hover {
+        color: black;
+    }
+}

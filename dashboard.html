@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 
@@ -26,6 +27,7 @@
             padding: 30px;
             border-radius: 10px;
             box-shadow: 0 0 10px #ccc;
+            overflow-x: auto;
         }
 
         h2 {
@@ -44,50 +46,55 @@
             padding: 12px 25px;
             border-radius: 5px;
             cursor: pointer;
+            margin: 5px;
         }
 
         button:hover {
             background: #8f211a;
         }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    background: white;
-}
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
 
-th {
-    background: #b83227;
-    color: white;
-    padding: 14px;
-}
+        th {
+            background: #b83227;
+            color: white;
+            padding: 14px;
+        }
 
-td {
-    padding: 12px;
-    text-align: center;
-    border-bottom: 1px solid #ddd;
-}
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
 
-tr:hover {
-    background: #fff0e8;
-}
+        tr:hover {
+            background: #fff0e8;
+        }
 
-table button {
-    padding: 8px 12px;
-    background: #b83227;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
+        table button {
+            padding: 8px 12px;
+        }
 
-table button:hover {
-    background: #8f211a;
-}
-.container {
-    overflow-x: auto;
-}
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+                padding: 15px;
+                margin: 20px auto;
+            }
+
+            table {
+                min-width: 750px;
+            }
+
+            .details {
+                font-size: 15px;
+            }
+        }
     </style>
 </head>
 
@@ -114,16 +121,14 @@ table button:hover {
 
         <h2>My Previous Orders</h2>
 
-        <table border="1" width="100%" cellpadding="10">
+        <table border="1">
             <thead>
-
                 <tr>
                     <th>Order ID</th>
                     <th>Food Item</th>
                     <th>Quantity</th>
                     <th>Payment</th>
                     <th>Status</th>
-
                     <th>Order Date</th>
                     <th>Action</th>
                 </tr>
@@ -131,15 +136,17 @@ table button:hover {
 
             <tbody id="orderTable">
                 <tr>
-                    <td colspan="6">Loading orders...</td>
+                    <td colspan="7">Loading orders...</td>
                 </tr>
             </tbody>
         </table>
 
+        <br>
 
         <button onclick="goHome()">Back to Home</button>
 
         <button onclick="logout()">Logout</button>
+
         <button onclick="changePassword()">Change Password</button>
 
     </div>
@@ -152,38 +159,58 @@ table button:hover {
         let name = localStorage.getItem("customerName");
         let email = localStorage.getItem("customerEmail");
 
-        // Display customer details
+        // Check whether customer is logged in
 
         if (!id || !name || !email) {
-            window.location.href = "login.html";
-        } else {
-            document.getElementById("customerId").innerHTML = id;
-            document.getElementById("customerName").innerHTML = name;
-            document.getElementById("customerEmail").innerHTML = email;
 
-            loadCustomerOrders(); // Load customer's previous orders
+            alert("Please login first!");
+
+            window.location.href = "login.html";
+
+        } else {
+
+            // Display customer details
+
+            document.getElementById("customerId").textContent = id;
+
+            document.getElementById("customerName").textContent = name;
+
+            document.getElementById("customerEmail").textContent = email;
+
+            // Load customer's previous orders
+
+            loadCustomerOrders();
         }
 
 
         // Logout function
 
         function logout() {
+
             localStorage.removeItem("customerId");
+
             localStorage.removeItem("customerName");
+
             localStorage.removeItem("customerEmail");
 
             window.location.href = "login.html";
         }
 
+
+        // Load customer orders from Spring Boot backend
+
         function loadCustomerOrders() {
 
-            fetch("http://https://patil-resto-backend.onrender.com/api/orders/customer/" + id)
+            fetch("https://patil-resto-backend.onrender.com/api/orders/customer/" + id)
 
                 .then(response => {
+
                     if (!response.ok) {
                         throw new Error("Unable to fetch orders");
                     }
+
                     return response.json();
+
                 })
 
                 .then(orders => {
@@ -193,53 +220,81 @@ table button:hover {
                     table.innerHTML = "";
 
                     if (orders.length === 0) {
+
                         table.innerHTML =
-                            "<tr><td colspan='6'>No previous orders found!</td></tr>";
+                            "<tr><td colspan='7'>No previous orders found!</td></tr>";
+
                         return;
                     }
 
                     orders.forEach(order => {
 
-
                         let row = `
-    <tr>
-        <td>${order.id}</td>
-        <td>${order.foodItem}</td>
-        <td>${order.quantity}</td>
-        <td>${order.paymentMethod}</td>
-        <td>${order.status}</td>
-   <td>${order.orderCreated ? new Date(order.orderCreated).toLocaleString("en-IN") : ""}</td>
-        <td>
-            <button onclick="trackOrder(${order.id})">
-                Track Order
-            </button>
-        </td>
-    </tr>
-`;
+                            <tr>
+                                <td>${order.id}</td>
 
+                                <td>${order.foodItem}</td>
+
+                                <td>${order.quantity}</td>
+
+                                <td>${order.paymentMethod}</td>
+
+                                <td>${order.status}</td>
+
+                                <td>
+                                    ${order.orderCreated
+                                        ? new Date(order.orderCreated).toLocaleString("en-IN")
+                                        : ""}
+                                </td>
+
+                                <td>
+                                    <button onclick="trackOrder(${order.id})">
+                                        Track Order
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
 
                         table.innerHTML += row;
+
                     });
 
                 })
 
                 .catch(error => {
+
                     document.getElementById("orderTable").innerHTML =
-                        "<tr><td colspan='6'>Unable to load orders!</td></tr>";
+                        "<tr><td colspan='7'>Unable to load orders!</td></tr>";
 
                     console.log(error);
+
                 });
         }
 
+
+        // Track order
+
         function trackOrder(orderId) {
+
             window.location.href = "track-order.html?id=" + orderId;
         }
+
+
+        // Back to Home
+
         function goHome() {
+
             window.location.href = "index.html";
         }
+
+
+        // Change Password
+
         function changePassword() {
-    window.location.href = "change-password.html";
-}
+
+            window.location.href = "change-password.html";
+        }
+
     </script>
 
 </body>
