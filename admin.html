@@ -108,7 +108,7 @@
         // Fetch all orders from Spring Boot
         function loadOrders() {
 
-            fetch("http://localhost:8080/api/orders")
+            fetch("http://https://patil-resto-backend.onrender.com/api/orders")
 
                 .then(response => {
 
@@ -213,7 +213,7 @@
 
             if (confirm("Are you sure you want to delete this order?")) {
 
-                fetch("http://localhost:8080/api/orders/" + id, {
+                fetch("http://https://patil-resto-backend.onrender.com/api/orders/" + id, {
 
                     method: "DELETE"
 
@@ -253,7 +253,7 @@
         // Update order status
         function updateOrderStatus(id, status) {
 
-            fetch("http://localhost:8080/api/orders/" + id, {
+            fetch("http://https://patil-resto-backend.onrender.com/api/orders/" + id, {
 
                 method: "PUT",
 
