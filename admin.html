@@ -218,6 +218,44 @@
             background: var(--dark);
         }
 
+        .notification-btn {
+            border: none;
+            background: #bd842d;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .notification-btn:hover {
+            background: #98651e;
+        }
+
+        .notification-toast {
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            z-index: 9999;
+            max-width: 360px;
+            background: var(--dark);
+            color: white;
+            padding: 16px 20px;
+            border-left: 4px solid var(--gold);
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.2);
+            display: none;
+        }
+
+        .notification-toast strong {
+            display: block;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
         /* SEARCH AND FILTER */
 
         .toolbar {
@@ -540,9 +578,14 @@
                     <p>View and manage all restaurant orders.</p>
                 </div>
 
-                <button class="refresh-btn" onclick="loadOrders()">
-                    <i class="fa-solid fa-rotate"></i> Refresh Orders
-                </button>
+                <div>
+                    <button class="notification-btn" onclick="enableNotifications()">
+                        <i class="fa-solid fa-bell"></i> Enable Notifications
+                    </button>
+                    <button class="refresh-btn" onclick="loadOrders()">
+                        <i class="fa-solid fa-rotate"></i> Refresh Orders
+                    </button>
+                </div>
 
             </div>
 
@@ -620,6 +663,8 @@
     </footer>
 
 
+    <div id="notificationToast" class="notification-toast" role="status" aria-live="polite"></div>
+
     <!-- JAVASCRIPT -->
 
     <script>
@@ -629,7 +674,104 @@
         const API_URL = "https://patil-resto-backend.onrender.com/api/orders";
 
         let allOrders = [];
+        let knownOrderIds = null;
+        let notificationAudioContext = null;
 
+        // Ask the admin to allow browser notifications.
+        async function enableNotifications() {
+            if (!("Notification" in window)) {
+                alert("This browser does not support desktop notifications.");
+                return;
+            }
+
+            try {
+                const permission = await Notification.requestPermission();
+                if (permission === "granted") {
+                    showToast("Notifications enabled", "You will be alerted when a new order arrives.");
+                    playNotificationSound();
+                } else {
+                    alert("Notifications were not allowed. Please enable them in your browser site settings.");
+                }
+            } catch (error) {
+                console.error("Notification permission error:", error);
+                alert("Unable to enable notifications in this browser.");
+            }
+        }
+
+        function showToast(title, message) {
+            const toast = document.getElementById("notificationToast");
+            toast.innerHTML = `<strong>${escapeHTML(title)}</strong>${escapeHTML(message)}`;
+            toast.style.display = "block";
+            clearTimeout(showToast.timer);
+            showToast.timer = setTimeout(() => {
+                toast.style.display = "none";
+            }, 6000);
+        }
+
+        // A short beep. The admin first enables notifications with a click,
+        // which allows the browser to initialize audio.
+        function playNotificationSound() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+
+                notificationAudioContext = notificationAudioContext || new AudioContextClass();
+                if (notificationAudioContext.state === "suspended") {
+                    notificationAudioContext.resume();
+                }
+
+                const oscillator = notificationAudioContext.createOscillator();
+                const gain = notificationAudioContext.createGain();
+                oscillator.connect(gain);
+                gain.connect(notificationAudioContext.destination);
+                oscillator.type = "sine";
+                oscillator.frequency.setValueAtTime(880, notificationAudioContext.currentTime);
+                gain.gain.setValueAtTime(0.001, notificationAudioContext.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.18, notificationAudioContext.currentTime + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, notificationAudioContext.currentTime + 0.45);
+                oscillator.start();
+                oscillator.stop(notificationAudioContext.currentTime + 0.46);
+            } catch (error) {
+                console.warn("Notification sound could not play:", error);
+            }
+        }
+
+        function notifyNewOrder(order) {
+            const orderNumber = order.id ?? "New";
+            const customer = order.customerName || "A customer";
+            const food = order.foodItem || "an item";
+            const message = `${customer} ordered ${food}.`;
+
+            showToast("New Order Received!", `Order #${orderNumber} — ${message}`);
+            playNotificationSound();
+
+            if ("Notification" in window && Notification.permission === "granted") {
+                const notification = new Notification("Patil Resto - New Order!", {
+                    body: `Order #${orderNumber}: ${message}`,
+                    tag: `patil-resto-order-${orderNumber}`,
+                    renotify: true
+                });
+                notification.onclick = function () {
+                    window.focus();
+                    notification.close();
+                };
+            }
+        }
+
+        function checkForNewOrders(orders) {
+            const currentIds = new Set(orders.map(order => String(order.id)));
+
+            // First successful load is the baseline; old orders should not
+            // trigger a burst of notifications.
+            if (knownOrderIds === null) {
+                knownOrderIds = currentIds;
+                return;
+            }
+
+            const newOrders = orders.filter(order => !knownOrderIds.has(String(order.id)));
+            knownOrderIds = currentIds;
+            newOrders.forEach(notifyNewOrder);
+        }
 
         // LOAD ALL ORDERS
 
@@ -655,6 +797,7 @@
                 }
 
                 allOrders = await response.json();
+                checkForNewOrders(allOrders);
 
                 updateStatistics();
 
@@ -909,9 +1052,17 @@
         }
 
 
-        // AUTOMATICALLY LOAD ORDERS
-
+        // Load once, then check the server for new orders every 10 seconds.
+        // This continues while the admin dashboard is open in another tab.
         loadOrders();
+        setInterval(() => {
+            if (!document.hidden) {
+                loadOrders();
+            } else {
+                // Still check while this tab is in the background.
+                loadOrders();
+            }
+        }, 10000);
 
     </script>
 <script>

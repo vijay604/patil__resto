@@ -360,6 +360,46 @@
             color: var(--gold);
         }
 
+
+        /* CUSTOMER ORDER STATUS NOTIFICATIONS */
+
+        .notification-btn {
+            background: var(--gold);
+            color: var(--dark-red);
+            border: none;
+            border-radius: 7px;
+            padding: 9px 14px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .notification-btn:hover {
+            background: #e8c27f;
+        }
+
+        .status-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            width: min(360px, calc(100% - 40px));
+            padding: 16px 18px;
+            border-left: 5px solid var(--gold);
+            border-radius: 10px;
+            background: #fff;
+            color: #392722;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+            display: none;
+        }
+
+        .status-toast strong {
+            display: block;
+            color: var(--dark-red);
+            margin-bottom: 5px;
+        }
+
         /* MOBILE RESPONSIVE */
 
         @media (max-width: 768px) {
@@ -499,6 +539,12 @@
 
 <body>
 
+    <div id="statusToast" class="status-toast" role="status" aria-live="polite">
+        <strong id="statusToastTitle">Order update</strong>
+        <span id="statusToastMessage"></span>
+    </div>
+
+
     <!-- HEADER -->
 
     <header>
@@ -581,8 +627,13 @@
 
                 <h2 class="section-title">My Previous Orders</h2>
 
-                <div class="order-count">
-                    Total Orders: <span id="totalOrders">0</span>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <div class="order-count">
+                        Total Orders: <span id="totalOrders">0</span>
+                    </div>
+                    <button class="notification-btn" type="button" onclick="enableCustomerNotifications()">
+                        🔔 Enable Notifications
+                    </button>
                 </div>
 
             </div>
@@ -729,6 +780,12 @@
 
                 .then(orders => {
 
+                    if (!Array.isArray(orders)) {
+                        throw new Error("Invalid order response");
+                    }
+
+                    checkForCustomerStatusChanges(orders);
+
                     let table = document.getElementById("orderTable");
 
                     table.innerHTML = "";
@@ -833,6 +890,99 @@
                 });
 
         }
+
+
+
+        // Ask the customer for permission to receive browser notifications.
+        async function enableCustomerNotifications() {
+            if (!("Notification" in window)) {
+                alert("This browser does not support desktop notifications. You can still see updates while this dashboard is open.");
+                return;
+            }
+
+            try {
+                const permission = await Notification.requestPermission();
+
+                if (permission === "granted") {
+                    showStatusToast("Notifications enabled", "You will be notified when your order status changes.");
+                    new Notification("Patil Resto", {
+                        body: "Order status notifications are now enabled."
+                    });
+                } else {
+                    alert("Notifications were not enabled. Please allow notifications for Patil Resto in your browser settings.");
+                }
+            } catch (error) {
+                console.error("Notification permission error:", error);
+                alert("Unable to enable browser notifications in this browser.");
+            }
+        }
+
+        // Display an in-page notification.
+        let statusToastTimer;
+
+        function showStatusToast(title, message) {
+            const toast = document.getElementById("statusToast");
+            document.getElementById("statusToastTitle").textContent = title;
+            document.getElementById("statusToastMessage").textContent = message;
+            toast.style.display = "block";
+
+            clearTimeout(statusToastTimer);
+            statusToastTimer = setTimeout(function () {
+                toast.style.display = "none";
+            }, 7000);
+        }
+
+        // Compare current order statuses with the previous check.
+        // The first load only saves the current statuses; it does not alert for old orders.
+        function checkForCustomerStatusChanges(orders) {
+            const storageKey = "patilRestoOrderStatuses_" + id;
+            let previousStatuses = {};
+
+            try {
+                previousStatuses = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            } catch (error) {
+                previousStatuses = {};
+            }
+
+            const currentStatuses = {};
+            let hasPreviousSnapshot = localStorage.getItem(storageKey) !== null;
+
+            orders.forEach(function (order) {
+                const orderId = String(order.id ?? "");
+                const currentStatus = String(order.status || "Pending");
+                currentStatuses[orderId] = currentStatus;
+
+                if (hasPreviousSnapshot &&
+                    Object.prototype.hasOwnProperty.call(previousStatuses, orderId) &&
+                    String(previousStatuses[orderId]).toLowerCase() !== currentStatus.toLowerCase()) {
+
+                    const message = "Your order #" + orderId + " is now " + currentStatus + ".";
+                    showStatusToast("Your order has been updated!", message);
+
+                    if ("Notification" in window && Notification.permission === "granted") {
+                        const notification = new Notification("Patil Resto - Order Update", {
+                            body: message,
+                            tag: "patil-resto-order-" + orderId
+                        });
+
+                        notification.onclick = function () {
+                            window.focus();
+                            notification.close();
+                        };
+                    }
+                }
+            });
+
+            localStorage.setItem(storageKey, JSON.stringify(currentStatuses));
+        }
+
+        // Refresh order statuses every 10 seconds while this dashboard is open.
+        // This also checks while the dashboard is in another browser tab.
+        let customerOrderRefreshTimer = setInterval(function () {
+            if (document.visibilityState !== "prerender") {
+                loadCustomerOrders();
+            }
+        }, 10000);
 
 
         // Track order
