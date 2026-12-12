@@ -1,311 +1,983 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Place Your Order | Patil Resto</title>
 
     <link rel="stylesheet" href="style.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,400;0,600;0,700;0,800;0,900;1,300;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <title>Patil Resto - Order</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
-        .dashboard-btn {
-            display: block;
-            margin: 20px auto;
-            padding: 12px 25px;
-            background: #b83227;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #fffaf3;
+            color: #2b2020;
+        }
+
+        :root {
+            --burgundy: #541b27;
+            --dark: #241216;
+            --gold: #d5ad68;
+            --cream: #fffaf3;
+        }
+
+        /* NAVBAR */
+
+        .order-navbar {
+            min-height: 78px;
+            padding: 10px 7%;
+            background: #29151a;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .brand img {
+            width: 70px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
             color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .menu-toggle {
+            display: none;
             border: none;
-            border-radius: 5px;
-            font-size: 15px;
-            font-weight: bold;
+            background: none;
+            color: var(--gold);
+            font-size: 25px;
             cursor: pointer;
         }
 
-        .dashboard-btn:hover {
-            background: #92251d;
+        /* HERO */
+
+        .order-hero {
+            min-height: 340px;
+            background:
+                linear-gradient(rgba(30,10,15,.76), rgba(30,10,15,.78)),
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85");
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 55px 20px;
+            color: white;
         }
+
+        .order-hero small {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .order-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 6vw, 65px);
+            margin: 15px 0;
+        }
+
+        .order-hero p {
+            color: #eee1df;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* MAIN ORDER AREA */
+
+        .order-area {
+            padding: 65px 20px 80px;
+            background: #fffaf3;
+        }
+
+        .order-container {
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(60,25,30,.12);
+        }
+
+        /* LEFT PANEL */
+
+        .order-info {
+            background: #541b27;
+            color: white;
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .order-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            line-height: 1.3;
+            color: var(--gold);
+            margin-top: 0;
+        }
+
+        .order-info > p {
+            color: #eadbda;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .info-list {
+            margin-top: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-item i {
+            color: var(--gold);
+            font-size: 21px;
+            width: 28px;
+        }
+
+        .info-item span {
+            font-size: 14px;
+            color: #f1e6e3;
+        }
+
+        .food-decoration {
+            margin-top: 35px;
+            border-top: 1px solid rgba(255,255,255,.2);
+            padding-top: 22px;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-style: italic;
+        }
+
+        /* FORM */
+
+        .order-form-area {
+            padding: 45px 40px;
+        }
+
+        .form-heading small {
+            color: #a77d42;
+            letter-spacing: 3px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .form-heading h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: 34px;
+            margin: 8px 0 10px;
+        }
+
+        .form-heading p {
+            color: #817373;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #38272a;
+            margin-bottom: 9px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a77d42;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 49px;
+            border: 1px solid #e7dcd6;
+            background: #fffdf9;
+            border-radius: 6px;
+            padding: 0 15px 0 43px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+            color: #38272a;
+            transition: .3s;
+        }
+
+        .form-group select {
+            padding-left: 15px;
+            cursor: pointer;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(213,173,104,.14);
+        }
+
+        .form-group input[readonly] {
+            background: #f5eee7;
+            color: #756767;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--burgundy);
+            border: none;
+            color: white;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+            margin-top: 10px;
+        }
+
+        .place-order-btn:hover {
+            background: #792b39;
+            transform: translateY(-2px);
+        }
+
+        .place-order-btn:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .dashboard-btn {
+            display: block;
+            width: 100%;
+            margin-top: 13px;
+            padding: 13px;
+            background: transparent;
+            color: var(--burgundy);
+            border: 1px solid var(--burgundy);
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .dashboard-btn:hover {
+            background: #f8eee9;
+        }
+
+        /* SUCCESS MESSAGE */
 
         #successMessage {
             display: none;
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 45px 25px;
             text-align: center;
-            background: #fff8f0;
-            padding: 20px;
-            margin: 20px auto;
-            border-radius: 8px;
-            max-width: 500px;
+            box-shadow: 0 15px 45px rgba(60,25,30,.12);
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #e5f5e9;
+            color: #218344;
+            font-size: 36px;
         }
 
         #successMessage h2 {
-            color: #b83227;
+            font-family: 'Playfair Display', serif;
+            color: var(--burgundy);
+            font-size: 32px;
+        }
+
+        #orderIdMessage {
+            color: #806b5d;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+
+        .success-actions {
+            max-width: 300px;
+            margin: auto;
+        }
+
+        .success-actions .dashboard-btn:first-child {
+            background: var(--burgundy);
+            color: white;
+        }
+
+        .success-actions .dashboard-btn:first-child:hover {
+            background: #792b39;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #1e1014;
+            color: white;
+            padding: 55px 7% 20px;
+        }
+
+        .footer-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-col h3 {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col li {
+            margin-bottom: 13px;
+        }
+
+        .footer-col a {
+            color: #d8c9c7;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.15);
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #bdaeb0;
+            font-size: 12px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 850px) {
+            .order-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-info {
+                padding: 35px;
+            }
+
+            .info-list {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .info-item {
+                margin-bottom: 8px;
+            }
+
+            .food-decoration {
+                margin-top: 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .order-navbar {
+                min-height: 68px;
+                padding: 8px 16px;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .brand img {
+                width: 55px;
+                height: 48px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                width: 100%;
+                background: #29151a;
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                padding: 10px 0;
+                border-top: 1px solid var(--gold);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                padding: 13px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .order-hero {
+                min-height: 270px;
+            }
+
+            .order-hero h1 {
+                font-size: 42px;
+            }
+
+            .order-area {
+                padding: 35px 15px;
+            }
+
+            .order-info {
+                padding: 30px 23px;
+            }
+
+            .order-info h2 {
+                font-size: 29px;
+            }
+
+            .info-list {
+                grid-template-columns: 1fr;
+            }
+
+            .order-form-area {
+                padding: 32px 22px;
+            }
+
+            .form-heading h2 {
+                font-size: 29px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <nav class="menu">
+<!-- NAVBAR -->
+<nav class="order-navbar">
+
+    <a href="index.html" class="brand">
         <img src="./images/images1-removebg-preview.png" alt="Patil Resto">
+        <span>Patil Resto</span>
+    </a>
 
-        <ul>
-            <li><a href="index.html">HOME</a></li>
-            <li><a href="about.html">ABOUT US</a></li>
-            <li><a href="gallery.html">GALLERY</a></li>
-            <li><a href="menu.html">MENU</a></li>
-            <li><a href="order.html"><b style="color:black">ORDER</b></a></li>
-            <li><a href="contact.html">CONTACT</a></li>
-            <li><a href="#"><i class="fa-solid fa-cart-shopping"></i></a></li>
-        </ul>
-    </nav>
+    <button class="menu-toggle" id="menuToggle"
+            type="button" aria-label="Toggle navigation"
+            aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
 
-    <!-- Order Form -->
-    <div class="logg">
-        <div class="loo">
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT US</a></li>
+        <li><a href="gallery.html">GALLERY</a></li>
+        <li><a href="menu.html">MENU</a></li>
+        <li><a href="order.html" class="active">ORDER</a></li>
+        <li><a href="contact.html">CONTACT</a></li>
+        <li><a href="dashboard.html"><i class="fa-solid fa-user"></i> MY ACCOUNT</a></li>
+    </ul>
 
-            <h1>Order Here</h1>
+</nav>
+
+<!-- HERO -->
+<section class="order-hero">
+
+    <div>
+        <small>FRESHLY PREPARED WITH LOVE</small>
+        <h1>Place Your Order</h1>
+        <p>Good food is just a few clicks away. Let us serve you something special.</p>
+    </div>
+
+</section>
+
+<!-- ORDER FORM -->
+<section class="order-area">
+
+    <div class="order-container" id="orderContainer">
+
+        <!-- LEFT INFORMATION PANEL -->
+        <div class="order-info">
+
+            <div>
+                <h2>Delicious Moments Start Here.</h2>
+
+                <p>
+                    Choose your favourite food, tell us your preferences
+                    and place your order. We are ready to make your
+                    dining experience special.
+                </p>
+
+                <div class="info-list">
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span>Freshly prepared food</span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Made with care</span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Easy online ordering</span>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Multiple payment options</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="food-decoration">
+                Good Food. Great Memories.
+            </div>
+
+        </div>
+
+        <!-- RIGHT ORDER FORM -->
+        <div class="order-form-area">
+
+            <div class="form-heading">
+                <small>YOUR ORDER</small>
+                <h2>Order Details</h2>
+                <p>Please fill in your details below.</p>
+            </div>
 
             <form id="orderForm">
 
-                <p class="hh">Customer Name</p>
-                <input type="text" id="customerName" readonly placeholder="Enter your name" required>
+                <div class="form-group">
+                    <label for="customerName">Customer Name</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="customerName"
+                               readonly placeholder="Your name" required>
+                    </div>
+                </div>
 
-                <p class="hh">Phone Number</p>
-                <input type="tel" id="phone" placeholder="Enter your mobile number" required>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" id="phone"
+                               placeholder="Enter your mobile number"
+                               pattern="[0-9]{10}" maxlength="10"
+                               title="Enter a valid 10-digit mobile number"
+                               required>
+                    </div>
+                </div>
 
-                <p class="hh">Food Item</p>
+                <div class="form-group">
+                    <label for="foodItem">Choose Your Food</label>
+                    <select id="foodItem" required>
+                        <option value="">Select your favourite food</option>
+                        <option value="Pizza">🍕 Pizza</option>
+                        <option value="Burger">🍔 Burger</option>
+                        <option value="Cake">🎂 Cake</option>
+                        <option value="Noodles">🍜 Noodles</option>
+                    </select>
+                </div>
 
-                <select id="foodItem" required>
-                    <option value="">Select Food</option>
-                    <option value="Pizza">Pizza</option>
-                    <option value="Burger">Burger</option>
-                    <option value="Cake">Cake</option>
-                    <option value="Noodles">Noodles</option>
-                </select>
+                <div class="form-row">
 
-                <p class="hh">Quantity</p>
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-hashtag"></i>
+                            <input type="number" id="quantity"
+                                   min="1" max="50"
+                                   placeholder="Quantity" required>
+                        </div>
+                    </div>
 
-                <input type="number" id="quantity" min="1" placeholder="Enter quantity" required>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Choose payment</option>
+                            <option value="Cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Card">Card</option>
+                        </select>
+                    </div>
 
-                <p class="hh">Payment Method</p>
+                </div>
 
-                <select id="paymentMethod" required>
-                    <option value="">Select Payment Method</option>
-                    <option value="Cash">Cash</option>
-                    <option value="UPI">UPI</option>
-                    <option value="Card">Card</option>
-                </select>
-
-                <br><br>
-
-                <input type="submit" value="Place Order">
+                <button type="submit" class="place-order-btn" id="placeOrderBtn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    &nbsp; PLACE MY ORDER
+                </button>
 
             </form>
 
-            <!-- Back to Dashboard -->
             <button type="button" class="dashboard-btn" onclick="goToDashboard()">
-                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+                <i class="fa-solid fa-arrow-left"></i>
+                &nbsp; Back to Dashboard
             </button>
 
         </div>
+
     </div>
 
-    <!-- Order Success Message -->
+    <!-- SUCCESS MESSAGE -->
     <div id="successMessage">
 
-        <h2><i class="fa-solid fa-circle-check"></i> Order Placed Successfully!</h2>
+        <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h2>Order Placed Successfully!</h2>
+
+        <p>Thank you for choosing Patil Resto.</p>
 
         <p id="orderIdMessage"></p>
 
-        <button class="dashboard-btn" onclick="goToDashboard()">
-            Go to My Dashboard
-        </button>
+        <div class="success-actions">
 
-        <button class="dashboard-btn" onclick="goToHome()">
-            Back to Home
-        </button>
+            <button class="dashboard-btn" onclick="goToDashboard()">
+                <i class="fa-solid fa-user"></i>
+                Go to My Dashboard
+            </button>
+
+            <button class="dashboard-btn" onclick="goToHome()">
+                <i class="fa-solid fa-house"></i>
+                Back to Home
+            </button>
+
+        </div>
 
     </div>
 
-    <!-- Footer -->
-    <section class="footer">
+</section>
 
-        <div class="container">
+<!-- FOOTER -->
+<footer class="footer">
 
-            <div class="row">
+    <div class="footer-grid">
 
-                <div class="footer-col">
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="#">About us</a></li>
-                        <li><a href="#">Our service</a></li>
-                        <li><a href="#">Privacy</a></li>
-                        <li><a href="#">Program</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Get help</h4>
-                    <ul>
-                        <li><a href="#">Shipping</a></li>
-                        <li><a href="#">Returns</a></li>
-                        <li><a href="dashboard.html">Order status</a></li>
-                        <li><a href="#">Payment</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Online Shop</h4>
-                    <ul>
-                        <li><a href="#">Pizza</a></li>
-                        <li><a href="#">Burger</a></li>
-                        <li><a href="#">Cake</a></li>
-                        <li><a href="#">Noodles</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Follow us</h4>
-                    <ul>
-                        <li><a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
-                        <li><a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a></li>
-                        <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
-                        <li><a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
-                    </ul>
-                </div>
-
-            </div>
+        <div class="footer-col">
+            <h3>Patil Resto</h3>
+            <p style="color:#d8c9c7;line-height:1.8;font-size:13px;">
+                Good food, great memories.
+                Experience delicious flavours with us.
+            </p>
         </div>
 
-    </section>
+        <div class="footer-col">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="about.html">Our Service</a></li>
+                <li><a href="#">Privacy</a></li>
+            </ul>
+        </div>
 
-    <!-- JavaScript -->
-    <script>
+        <div class="footer-col">
+            <h3>Customer Help</h3>
+            <ul>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="dashboard.html">Order Status</a></li>
+                <li><a href="track-order.html">Track Order</a></li>
+            </ul>
+        </div>
 
-        // Check customer login
-        let customerId = localStorage.getItem("customerId");
+        <div class="footer-col">
+            <h3>Follow Us</h3>
+            <ul>
+                <li><a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+                <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                <li><a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a></li>
+                <li><a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+            </ul>
+        </div>
 
-        if (!customerId) {
+    </div>
 
-            alert("Please login or register before placing an order!");
+    <div class="copyright">
+        © 2026 Patil Resto. All Rights Reserved.
+    </div>
 
-            window.location.href = "login.html";
+</footer>
 
-        }
+<!-- JAVASCRIPT -->
+<script>
 
-        // Display customer name
+    // CHECK CUSTOMER LOGIN
+    let customerId = localStorage.getItem("customerId");
+
+    if (!customerId) {
+
+        alert("Please login or register before placing an order!");
+
+        window.location.href = "login.html";
+
+    } else {
+
         document.getElementById("customerName").value =
             localStorage.getItem("customerName") || "";
 
-        // Place Order
-        document.getElementById("orderForm").addEventListener("submit", function (event) {
+    }
 
-            event.preventDefault();
+    // MOBILE NAVIGATION
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-            let customerId = localStorage.getItem("customerId");
+    menuToggle.addEventListener("click", function () {
 
-            if (!customerId) {
+        navLinks.classList.toggle("show");
 
-                alert("Please login before placing an order!");
+        const isOpen = navLinks.classList.contains("show");
 
-                window.location.href = "login.html";
+        menuToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
 
-                return;
-            }
+        menuToggle.setAttribute("aria-expanded", isOpen);
 
-            // Get customer details
-            let customerName = document.getElementById("customerName").value;
-            let phone = document.getElementById("phone").value;
-            let foodItem = document.getElementById("foodItem").value;
-            let quantity = document.getElementById("quantity").value;
-            let paymentMethod = document.getElementById("paymentMethod").value;
+    });
 
-            // Create order object
-            let order = {
-                customerName: customerName,
-                phone: phone,
-                foodItem: foodItem,
-                quantity: parseInt(quantity),
-                paymentMethod: paymentMethod,
-                customerId: Number(customerId)
-            };
+    document.querySelectorAll("#navLinks a").forEach(function(link) {
 
-            // Send order to Spring Boot
-            fetch("https://patil-resto-backend.onrender.com/api/orders", {
+        link.addEventListener("click", function() {
 
-                method: "POST",
+            navLinks.classList.remove("show");
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
 
-                body: JSON.stringify(order)
-
-            })
-
-                .then(response => {
-
-                    if (!response.ok) {
-                        throw new Error("Order could not be placed");
-                    }
-
-                    return response.json();
-
-                })
-
-                .then(data => {
-
-                    // Show success message
-                    document.getElementById("orderForm").style.display = "none";
-
-                    document.getElementById("successMessage").style.display = "block";
-
-                    document.getElementById("orderIdMessage").innerText =
-                        "Your Order ID is: " + data.id;
-
-                    alert("Order placed successfully! Your Order ID is: " + data.id);
-
-                })
-
-                .catch(error => {
-
-                    alert("Something went wrong: " + error.message);
-
-                    console.error(error);
-
-                });
+            menuToggle.setAttribute("aria-expanded", "false");
 
         });
 
-        // Go to Dashboard
-        function goToDashboard() {
+    });
 
-            window.location.href = "dashboard.html";
+    // PLACE ORDER
+    document.getElementById("orderForm").addEventListener("submit", function(event) {
 
+        event.preventDefault();
+
+        let customerId = localStorage.getItem("customerId");
+
+        if (!customerId) {
+            alert("Please login before placing an order!");
+            window.location.href = "login.html";
+            return;
         }
 
-        // Go to Home
-        function goToHome() {
+        let customerName = document.getElementById("customerName").value;
+        let phone = document.getElementById("phone").value.trim();
+        let foodItem = document.getElementById("foodItem").value;
+        let quantity = document.getElementById("quantity").value;
+        let paymentMethod = document.getElementById("paymentMethod").value;
 
-            window.location.href = "index.html";
-
+        if (!/^[0-9]{10}$/.test(phone)) {
+            alert("Please enter a valid 10-digit mobile number.");
+            return;
         }
 
-    </script>
+        if (Number(quantity) < 1 || Number(quantity) > 50) {
+            alert("Please enter a quantity between 1 and 50.");
+            return;
+        }
+
+        let order = {
+            customerName: customerName,
+            phone: phone,
+            foodItem: foodItem,
+            quantity: parseInt(quantity),
+            paymentMethod: paymentMethod,
+            customerId: Number(customerId)
+        };
+
+        const placeOrderBtn = document.getElementById("placeOrderBtn");
+
+        placeOrderBtn.disabled = true;
+        placeOrderBtn.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> Placing Order...';
+
+        fetch("https://patil-resto-backend.onrender.com/api/orders", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(order)
+
+        })
+
+        .then(response => {
+
+            if (!response.ok) {
+                throw new Error("Order could not be placed. Please try again.");
+            }
+
+            return response.json();
+
+        })
+
+        .then(data => {
+
+            document.getElementById("orderContainer").style.display = "none";
+
+            document.getElementById("successMessage").style.display = "block";
+
+            document.getElementById("orderIdMessage").innerText =
+                "Your Order ID is: " + data.id;
+
+            window.scrollTo({
+                top: document.querySelector(".order-area").offsetTop,
+                behavior: "smooth"
+            });
+
+        })
+
+        .catch(error => {
+
+            alert("Something went wrong: " + error.message);
+
+            console.error(error);
+
+            placeOrderBtn.disabled = false;
+            placeOrderBtn.innerHTML =
+                '<i class="fa-solid fa-bag-shopping"></i> &nbsp; PLACE MY ORDER';
+
+        });
+
+    });
+
+    // NAVIGATION FUNCTIONS
+    function goToDashboard() {
+        window.location.href = "dashboard.html";
+    }
+
+    function goToHome() {
+        window.location.href = "index.html";
+    }
+
+</script>
 
 </body>
-
 </html>

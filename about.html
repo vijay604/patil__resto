@@ -1,218 +1,785 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,400;0,600;0,700;0,800;0,900;1,300;1,600;1,700;1,800;1,900&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.1/css/fontawesome.min.css"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css"
-      integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
 
-    <title>Document</title>
+    <title>About Us | Patil Resto</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fffaf3;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .menu {
+            background: #541b22;
+            min-height: 85px;
+            padding: 12px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 100;
+        }
+
+        .menu img {
+            width: 75px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .menu ul {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .menu ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .menu ul li a:hover,
+        .menu ul li a.active {
+            color: #e5bd70;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .about-hero {
+            height: 420px;
+            background:
+                linear-gradient(rgba(40, 10, 15, 0.72), rgba(40, 10, 15, 0.72)),
+                url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .about-hero h1 {
+            font-size: 52px;
+            margin-bottom: 12px;
+        }
+
+        .about-hero h1 span {
+            color: #e5bd70;
+        }
+
+        .about-hero p {
+            font-size: 16px;
+            color: #eee0d0;
+            letter-spacing: 1px;
+        }
+
+        /* COMMON */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            color: #541b22;
+            font-size: 34px;
+        }
+
+        .gold-line {
+            height: 3px;
+            width: 65px;
+            background: #bd8c43;
+            margin: 14px auto;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* OUR STORY */
+        .story-section {
+            max-width: 1150px;
+            margin: 85px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .story-image {
+            position: relative;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.13);
+        }
+
+        .story-content h4 {
+            color: #bd8c43;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .story-content h2 {
+            color: #541b22;
+            font-size: 36px;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .story-content p {
+            color: #777;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .story-content .story-btn {
+            display: inline-block;
+            background: #541b22;
+            color: white;
+            text-decoration: none;
+            padding: 13px 28px;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .story-content .story-btn:hover {
+            background: #bd8c43;
+        }
+
+        /* SECOND SECTION */
+        .experience {
+            background: #541b22;
+            padding: 80px 7%;
+            color: white;
+        }
+
+        .experience-container {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .experience-content h4 {
+            color: #e5bd70;
+            letter-spacing: 2px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .experience-content h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .experience-content p {
+            color: #e4d4d4;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .experience-image img {
+            width: 100%;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        /* VALUES */
+        .values-section {
+            padding: 85px 7%;
+        }
+
+        .values-container {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 38px 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .value-card i {
+            color: #bd8c43;
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            color: #541b22;
+            font-size: 20px;
+            margin-bottom: 13px;
+        }
+
+        .value-card p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* STATS */
+        .stats-section {
+            background: #f3e8dc;
+            padding: 55px 7%;
+        }
+
+        .stats-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+
+        .stat h2 {
+            color: #541b22;
+            font-size: 36px;
+        }
+
+        .stat p {
+            color: #777;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* CTA */
+        .about-cta {
+            background:
+                linear-gradient(rgba(60, 15, 20, 0.85), rgba(60, 15, 20, 0.85)),
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4");
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: white;
+            padding: 85px 20px;
+        }
+
+        .about-cta h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .about-cta p {
+            color: #e8dada;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #e5bd70;
+            color: #541b22;
+            padding: 14px 35px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: white;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #351116;
+            padding: 55px 7% 30px;
+            color: white;
+        }
+
+        .footer .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .footer .row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-col h4 {
+            color: #e5bd70;
+            font-size: 17px;
+            margin-bottom: 22px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #ddd;
+            font-size: 13px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #e5bd70;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            border-top: 1px solid #654047;
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 22px;
+            color: #c8b9b9;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+            .menu {
+                padding: 12px 5%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .menu ul {
+                display: none;
+                position: absolute;
+                top: 85px;
+                left: 0;
+                width: 100%;
+                background: #541b22;
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                padding: 10px 0 20px;
+            }
+
+            .menu ul.show {
+                display: flex;
+            }
+
+            .menu ul li {
+                padding: 12px;
+            }
+
+            .story-section,
+            .experience-container {
+                grid-template-columns: 1fr;
+            }
+
+            .values-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer .row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .about-hero {
+                height: 300px;
+            }
+
+            .about-hero h1 {
+                font-size: 36px;
+            }
+
+            .story-section {
+                margin: 55px auto;
+                gap: 30px;
+            }
+
+            .story-image img {
+                height: 280px;
+            }
+
+            .story-content h2,
+            .experience-content h2 {
+                font-size: 28px;
+            }
+
+            .experience {
+                padding: 55px 7%;
+            }
+
+            .experience-image img {
+                height: 260px;
+            }
+
+            .values-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                gap: 30px 10px;
+            }
+
+            .stat h2 {
+                font-size: 28px;
+            }
+
+            .about-cta h2 {
+                font-size: 28px;
+            }
+
+            .footer .row {
+                gap: 25px 15px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <!-- ------navbar------ -->
+
+    <!-- NAVBAR -->
     <nav class="menu">
 
-    <img src="./images/images1-removebg-preview.png" alt="Patil Resto Logo">
+        <img src="./images/images1-removebg-preview.png" alt="Patil Resto Logo">
 
-    <button class="menu-toggle" id="menuToggle"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            type="button">
-        <i class="fa-solid fa-bars"></i>
-    </button>
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                type="button">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
-    <ul id="navLinks">
-        <li><a href="index.html">HOME</a></li>
-        <li><a href="about.html">ABOUT US</a></li>
-        <li><a href="gallery.html">GALLERY</a></li>
-        <li><a href="menu.html">MENU</a></li>
-        <li><a href="order.html">ORDER</a></li>
-        <li><a href="contact.html">CONTACT</a></li>
-        <li><a href="dashboard.html"><i class="fa-solid fa-user"></i> MY ACCOUNT</a></li>
-    </ul>
+        <ul id="navLinks">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html" class="active">ABOUT</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="menu.html">MENU</a></li>
+            <li><a href="order.html">ORDER</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-user"></i> MY ACCOUNT</a></li>
+        </ul>
 
-</nav>
-<br>
-    <br>
-    <br>
-<section class="about">
-    <h3>About us</h3>
-    <div class="us">
-        <div class="usone">
-            <img src="images/p3.jpeg" alt="">
+    </nav>
+
+    <!-- HERO -->
+    <section class="about-hero">
+        <div>
+            <h1>About <span>Patil Resto</span></h1>
+            <p>GOOD FOOD. GREAT MOMENTS. UNFORGETTABLE MEMORIES.</p>
         </div>
-        <div class="ustwo">
-            <h2>we'are one team</h2>
-            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. having fun and chill so we can do any thing else. <br>Quasi alias vero vitae, deserunt exercitationem labore magnam, voluptatum consequuntur aut, culpa amet dolore? Perferendis voluptatibus, cum ut quisquam corporis vitae porro! Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta eveniet optio sed magni, doloremque ducimus aspernatur blanditiis nulla maxime, excepturi hic quo. Provident veniam delectus, earum aperiam repellat tenetur asperiores.</p>
+    </section>
 
+    <!-- OUR STORY -->
+    <section class="story-section">
+
+        <div class="story-image">
+            <img src="images/p3.jpeg" alt="Patil Resto Team">
+        </div>
+
+        <div class="story-content">
+            <h4>Welcome To Patil Resto</h4>
+
+            <h2>We Are One Team, One Family</h2>
+
+            <p>
+                At Patil Resto, we believe that great food brings people
+                together. Our restaurant is built around a simple idea:
+                serve delicious food, provide friendly service and create
+                memorable experiences.
+            </p>
+
+            <p>
+                From carefully selected ingredients to the care taken
+                in every preparation, we aim to make every visit special.
+                Whether you are enjoying a meal with family, friends or
+                colleagues, we want you to feel at home.
+            </p>
+
+            <a href="menu.html" class="story-btn">Explore Our Menu</a>
+        </div>
+
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="experience">
+
+        <div class="experience-container">
+
+            <div class="experience-content">
+                <h4>OUR PASSION</h4>
+
+                <h2>More Than Just A Restaurant</h2>
+
+                <p>
+                    Food is not just about taste. It is about the experience,
+                    the people around the table and the memories we create.
+                </p>
+
+                <p>
+                    At Patil Resto, our goal is to bring quality, freshness
+                    and happiness to every plate. Our team works together
+                    to make every meal worth remembering.
+                </p>
+
+                <p>
+                    We welcome everyone to be part of our food journey.
+                </p>
+            </div>
+
+            <div class="experience-image">
+                <img src="images/c2.jfif" alt="Restaurant food preparation">
+            </div>
 
         </div>
 
-      
-            
-        
+    </section>
 
-    </div>
+    <!-- OUR VALUES -->
+    <section class="values-section">
 
-</section>
-<section class="tt">
-    <div class="ttt">
-        <div class="ttttt">
-            <h2>See how roast work</h2>
-            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Maiores a dolores placeat eius qui,<br> velit voluptatum quibusdam quisquam aliquid provident aut. Ratione qui tenetur doloribus quis quos eum vitae totam.</p>
+        <div class="section-heading">
+            <h2>What Makes Us Special?</h2>
+            <div class="gold-line"></div>
+            <p>Our promise is simple: great food and great hospitality.</p>
+        </div>
+
+        <div class="values-container">
+
+            <div class="value-card">
+                <i class="fa-solid fa-utensils"></i>
+                <h3>Quality Food</h3>
+                <p>
+                    We focus on delicious food and carefully selected
+                    ingredients to make every meal enjoyable.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <i class="fa-solid fa-heart"></i>
+                <h3>Made With Love</h3>
+                <p>
+                    Every dish is prepared with care and passion
+                    because your happiness matters to us.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <i class="fa-solid fa-face-smile"></i>
+                <h3>Happy Customers</h3>
+                <p>
+                    Friendly service and memorable dining experiences
+                    are at the heart of everything we do.
+                </p>
+            </div>
 
         </div>
-        <div class="tttt">
-            <img src="images/c2.jfif" alt="">
+
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section">
+
+        <div class="stats-container">
+
+            <div class="stat">
+                <h2><i class="fa-solid fa-utensils"></i></h2>
+                <p>Delicious Food</p>
+            </div>
+
+            <div class="stat">
+                <h2><i class="fa-solid fa-users"></i></h2>
+                <p>Friendly Team</p>
+            </div>
+
+            <div class="stat">
+                <h2><i class="fa-solid fa-star"></i></h2>
+                <p>Quality Service</p>
+            </div>
+
+            <div class="stat">
+                <h2><i class="fa-solid fa-heart"></i></h2>
+                <p>Made With Love</p>
+            </div>
+
         </div>
-  
-    </div>
-</section>
-<div class="zz">
-       
-    <h1> <i class="fa-solid fa-mug-saucer" style="margin-right: 5px;"></i>Get Connected</h1>
-    
-  </div>
-  <br><br><br><br>
-      <section class="rr">
-        <div class="sevices_one">
-            <div class="subservices">
-                <i class="fa-solid fa-mug-hot" style="margin-left: 25%;font-size: 35px;background: #ef6262bc;padding: 30px; border-radius: 49px;"></i>
-                <h2 >Join our team</h2>
-                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Culpa maiores fugiat minus facilis, quas  impedit natus officia harum, explicabo odio corrupti vel vero?</p>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="about-cta">
+
+        <h2>Ready For Something Delicious?</h2>
+
+        <p>
+            Explore our menu and discover your next favourite meal.
+            We look forward to serving you!
+        </p>
+
+        <a href="menu.html" class="cta-btn">
+            Explore Our Menu <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+    <section class="footer">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Get Help</h4>
+                    <ul>
+                        <li><a href="contact.html">Contact Support</a></li>
+                        <li><a href="track-order.html">Track Order</a></li>
+                        <li><a href="dashboard.html">My Account</a></li>
+                        <li><a href="order.html">Order Status</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Online Shop</h4>
+                    <ul>
+                        <li><a href="menu.html">Pizza</a></li>
+                        <li><a href="menu.html">Burger</a></li>
+                        <li><a href="menu.html">Cake</a></li>
+                        <li><a href="menu.html">Noodles</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
 
             </div>
-            <div class="subservices">
-                <i class="fa-regular fa-heart"style="margin-left: 25%;font-size: 35px;background: #ef6262bc;padding: 30px; border-radius: 49px;"></i><h2>Join our community</h2>
-                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Natus perferendis quae obcaecati necessitatibus officia eum, officiis assumenda cum dolores. Ut maximtis quaerat.</p>
 
+            <div class="copyright">
+                © 2026 Patil Resto. All Rights Reserved.
             </div>
-            <div class="subservices">
-                <i class="fa-solid fa-face-smile"style="margin-left: 25%;font-size: 35px;background:#ef6262bc;padding: 30px; border-radius: 49px;"></i>
-                <h2 >Let's make a difference</h2>
-                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Deleniti porro voluptatibus eum vitae, quo ducimus . Necessitatibus, quidem? Ipsam sun ea!</p>
 
-            </div>
         </div>
-      </section>
-      <div class="h">
-        <h1>Ready to get started?</h1>
-      </div>
-      <h4>Talk to a restaurant expert today and learn how Toast can help your business.</h4>
-      <button class="btn_order_zro"><a href="order.html">Demo</a></button>
 
+    </section>
 
+    <!-- MOBILE MENU SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
 
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
 
+            if (menuToggle && navLinks) {
 
+                menuToggle.addEventListener("click", function () {
 
+                    navLinks.classList.toggle("show");
 
+                    const isOpen = navLinks.classList.contains("show");
 
+                    menuToggle.innerHTML = isOpen
+                        ? '<i class="fa-solid fa-xmark"></i>'
+                        : '<i class="fa-solid fa-bars"></i>';
 
+                    menuToggle.setAttribute("aria-expanded", isOpen);
 
-    <!-- ----footer---- -->
-<section class="footer">
-    <div class="container">
-        <div class="row">
-            <div class="footer-col">
-                <h4>Company</h4>
-                <ul>
-                    <li><a href="#">About us</a></li>
-                    <li><a href="#">our sevice</a></li>
-                    <li><a href="#">privacy</a></li>
-                    <li><a href="#">program</a></li>
-                    
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Get help</h4>
-                <ul>
-                    <li><a href="#">shipping</a></li>
-                    <li><a href="#">returns</a></li>
-                    <li><a href="#">order status</a></li>
-                    <li><a href="#">payement</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Online Shop</h4>
-                <ul>
-                    <li><a href="#">pizza</a></li>
-                    <li><a href="#">burger</a></li>
-                    <li><a href="#">cake</a></li>
-                    <li><a href="#">Noddles</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Follow us</h4>
-                <ul>
-                    <li><a href="#"><i class="fa-brands fa-facebook" style="margin-right: 3px;"></i>face book</a></li>
-                    <li><a href="#"><i class="fa-brands fa-twitter" style="margin-right: 3px;"></i>Twitter</a></li>
-                    <li><a href="#"><i class="fa-brands fa-instagram" style="margin-right: 3px;"></i>Instagram</a></li>
-                    <li><a href="#"><i class="fa-brands fa-youtube" style="margin-right: 3px;"></i>Instagram</a></li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
+                });
 
-script>
-document.addEventListener("DOMContentLoaded", function () {
+                document.querySelectorAll("#navLinks a").forEach(function (link) {
 
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+                    link.addEventListener("click", function () {
 
-    if (menuToggle && navLinks) {
+                        navLinks.classList.remove("show");
 
-        menuToggle.addEventListener("click", function () {
+                        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
 
-            navLinks.classList.toggle("show");
+                        menuToggle.setAttribute("aria-expanded", "false");
 
-            const isOpen = navLinks.classList.contains("show");
+                    });
 
-            menuToggle.innerHTML = isOpen
-                ? '<i class="fa-solid fa-xmark"></i>'
-                : '<i class="fa-solid fa-bars"></i>';
+                });
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
+            }
 
         });
+    </script>
 
-        document.querySelectorAll("#navLinks a").forEach(function (link) {
-
-            link.addEventListener("click", function () {
-
-                navLinks.classList.remove("show");
-
-                menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-            });
-
-        });
-
-    }
-
-});
-</script>
-
-  
 </body>
 </html>

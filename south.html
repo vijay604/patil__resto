@@ -1,0 +1,916 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>South Indian Food - Patil Resto</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #741f2b;
+            --dark: #35151b;
+            --gold: #d6aa62;
+            --cream: #faf6f0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: #30231f;
+        }
+
+        /* NAVBAR */
+
+        .menu {
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 7%;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .menu img {
+            width: 125px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .menu ul {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .menu ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .menu ul li a:hover {
+            color: var(--red);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            color: var(--red);
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(rgba(43, 10, 17, 0.73), rgba(43, 10, 17, 0.73)),
+                url("https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=1800&q=85");
+
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            color: white;
+            max-width: 750px;
+        }
+
+        .hero-content span {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .hero-content h1 {
+            font-size: 49px;
+            margin: 15px 0;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            color: #f0dedb;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .gold-line {
+            height: 3px;
+            width: 75px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+
+        /* INTRO */
+
+        .intro {
+            text-align: center;
+            padding: 60px 7% 20px;
+        }
+
+        .intro span {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .intro h2 {
+            font-size: 33px;
+            color: var(--dark);
+            margin: 10px 0;
+        }
+
+        .intro p {
+            max-width: 680px;
+            margin: auto;
+            color: #827773;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* CATEGORY FILTER */
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 35px 15px;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            border: 1px solid #d9c7b9;
+            border-radius: 30px;
+            background: white;
+            color: var(--dark);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--red);
+            color: white;
+            border-color: var(--red);
+        }
+
+        /* FOOD CARDS */
+
+        .food-section {
+            padding: 0 7% 70px;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 22px rgba(60, 20, 20, 0.07);
+            transition: 0.35s;
+        }
+
+        .food-card.hide {
+            display: none;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(60, 20, 20, 0.13);
+        }
+
+        .food-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .food-card:hover .food-image img {
+            transform: scale(1.1);
+        }
+
+        .food-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 6px 13px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .food-info {
+            padding: 20px;
+        }
+
+        .food-info h3 {
+            color: var(--dark);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .food-info p {
+            color: #827773;
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 42px;
+        }
+
+        .food-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 18px;
+            gap: 8px;
+        }
+
+        .price {
+            color: var(--red);
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .order-btn {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover {
+            background: var(--dark);
+        }
+
+        /* BANNER */
+
+        .special-banner {
+            margin: 0 7% 70px;
+            padding: 45px 25px;
+            text-align: center;
+            color: white;
+            border-radius: 16px;
+            background: linear-gradient(120deg, #50131d, #842b38);
+        }
+
+        .special-banner h2 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .special-banner p {
+            color: #f1deda;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .special-banner a {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 13px 28px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .special-banner a:hover {
+            background: white;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #281116;
+            padding: 50px 7% 25px;
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #d8c7c4;
+            font-size: 13px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #51353a;
+            margin-top: 30px;
+            padding-top: 22px;
+            font-size: 12px;
+            color: #c7b6b3;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 950px) {
+            .menu {
+                padding: 12px 4%;
+            }
+
+            .menu ul {
+                gap: 14px;
+            }
+
+            .food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .menu {
+                padding: 10px 5%;
+            }
+
+            .menu img {
+                width: 105px;
+                height: 58px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .menu ul {
+                position: absolute;
+                top: 78px;
+                left: 0;
+                width: 100%;
+                background: white;
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px 7%;
+                gap: 20px;
+                box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            }
+
+            .menu ul.show {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 320px;
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+
+            .hero-content p {
+                font-size: 13px;
+            }
+
+            .intro {
+                padding: 45px 5% 10px;
+            }
+
+            .intro h2 {
+                font-size: 26px;
+            }
+
+            .food-section {
+                padding: 0 5% 45px;
+            }
+
+            .food-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .food-image {
+                height: 230px;
+            }
+
+            .special-banner {
+                margin: 0 5% 45px;
+                padding: 35px 18px;
+            }
+
+            .special-banner h2 {
+                font-size: 23px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px 15px;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="menu">
+
+        <img src="./images/images1-removebg-preview.png" alt="Patil Resto Logo">
+
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <ul id="navLinks">
+
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="about.html">ABOUT US</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="menu.html">MENU</a></li>
+            <li><a href="order.html">ORDER</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-user"></i> MY ACCOUNT</a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a></li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span>AUTHENTIC SOUTH INDIAN FLAVOURS</span>
+
+            <h1>South Indian Special</h1>
+
+            <div class="gold-line"></div>
+
+            <p>
+                Experience the authentic taste of South India.
+                Enjoy crispy dosas, soft idlis, delicious vadas
+                and traditional meals made with love.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRO -->
+
+    <section class="intro">
+
+        <span>OUR SOUTH INDIAN COLLECTION</span>
+
+        <h2>Fresh, Traditional & Delicious</h2>
+
+        <p>
+            From a comforting breakfast to a satisfying traditional meal,
+            discover our selection of South Indian favourites.
+            Every dish is prepared to bring you authentic flavours.
+        </p>
+
+    </section>
+
+
+    <!-- FILTER BUTTONS -->
+
+    <div class="filters">
+
+        <button class="filter-btn active" onclick="filterFood('all', this)">All Items</button>
+
+        <button class="filter-btn" onclick="filterFood('breakfast', this)">Breakfast</button>
+
+        <button class="filter-btn" onclick="filterFood('dosa', this)">Dosa</button>
+
+        <button class="filter-btn" onclick="filterFood('meals', this)">Meals</button>
+
+        <button class="filter-btn" onclick="filterFood('snacks', this)">Snacks</button>
+
+    </div>
+
+
+    <!-- FOOD ITEMS -->
+
+    <section class="food-section">
+
+        <div class="food-grid" id="foodGrid">
+
+            <!-- IDLI -->
+
+            <div class="food-card" data-category="breakfast">
+
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=900&q=85" alt="Idli">
+                    <span class="food-tag">POPULAR</span>
+                </div>
+
+                <div class="food-info">
+                    <h3>Soft Idli</h3>
+                    <p>Soft and fluffy steamed idlis served with delicious chutney and sambar.</p>
+
+                    <div class="food-bottom">
+                        <span class="price">₹60</span>
+                        <a href="order.html" class="order-btn">Order Now</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- MASALA DOSA -->
+
+            <div class="food-card" data-category="dosa">
+
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=900&q=85" alt="Masala Dosa">
+                    <span class="food-tag">BEST SELLER</span>
+                </div>
+
+                <div class="food-info">
+                    <h3>Masala Dosa</h3>
+                    <p>Crispy golden dosa filled with delicious spiced potato masala.</p>
+
+                    <div class="food-bottom">
+                        <span class="price">₹100</span>
+                        <a href="order.html" class="order-btn">Order Now</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- PLAIN DOSA -->
+
+            <div class="food-card" data-category="dosa">
+
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=900&q=85" alt="Plain Dosa">
+                </div>
+
+                <div class="food-info">
+                    <h3>Plain Dosa</h3>
+                    <p>Traditional thin and crispy dosa served with fresh chutney and sambar.</p>
+
+                    <div class="food-bottom">
+                        <span class="price">₹80</span>
+                        <a href="order.html" class="order-btn">Order Now</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- MEDU VADA -->
+
+            <div class="food-card" data-category="snacks">
+
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85" alt="Medu Vada">
+                </div>
+
+                <div class="food-info">
+                    <h3>Medu Vada</h3>
+                    <p>Crispy outside and soft inside, served with traditional sambar.</p>
+
+                    <div class="food-bottom">
+                        <span class="price">₹70</span>
+                        <a href="order.html" class="order-btn">Order Now</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- UTTAPAM -->
+
+            <div class="food-card" data-category="breakfast">
+
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=85" alt="Uttapam">
+                </div>
+
+                <div class="food-info">
+                    <h3>Onion Uttapam</h3>
+                    <p>Soft and delicious uttapam topped with fresh onions and spices.</p>
+
+                    <div class="food-bottom">
+                        <span class="price">₹90</span>
+                        <a href="order.html" class="order-btn">Order Now</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SOUTH INDIAN MEALS -->
+
+            <div class="food-card" data-category="meals">
+
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=900&q=85" alt="South Indian Meals">
+                    <span class="food-tag">CHEF SPECIAL</span>
+                </div>
+
+                <div class="food-info">
+                    <h3>South Indian Meals</h3>
+                    <p>A satisfying traditional meal with rice, sambar, vegetables and sides.</p>
+
+                    <div class="food-bottom">
+                        <span class="price">₹160</span>
+                        <a href="order.html" class="order-btn">Order Now</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- PONGAL -->
+
+            <div class="food-card" data-category="breakfast">
+
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1626500155537-93690c24099e?auto=format&fit=crop&w=900&q=85" alt="Pongal">
+                </div>
+
+                <div class="food-info">
+                    <h3>Ven Pongal</h3>
+                    <p>Comforting rice and lentil preparation with aromatic traditional spices.</p>
+
+                    <div class="food-bottom">
+                        <span class="price">₹90</span>
+                        <a href="order.html" class="order-btn">Order Now</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- RAVA DOSA -->
+
+            <div class="food-card" data-category="dosa">
+
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=900&q=85" alt="Rava Dosa">
+                </div>
+
+                <div class="food-info">
+                    <h3>Rava Dosa</h3>
+                    <p>Extra crispy semolina dosa with a wonderful blend of spices.</p>
+
+                    <div class="food-bottom">
+                        <span class="price">₹110</span>
+                        <a href="order.html" class="order-btn">Order Now</a>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SAMBAR VADA -->
+
+            <div class="food-card" data-category="snacks">
+
+                <div class="food-image">
+                    <img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=900&q=85" alt="Sambar Vada">
+                </div>
+
+                <div class="food-info">
+                    <h3>Sambar Vada</h3>
+                    <p>Delicious crispy vadas soaked in flavourful hot sambar.</p>
+
+                    <div class="food-bottom">
+                        <span class="price">₹85</span>
+                        <a href="order.html" class="order-btn">Order Now</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="special-banner">
+
+        <h2>Love South Indian Food?</h2>
+
+        <p>Place your order today and enjoy your favourite dishes at Patil Resto.</p>
+
+        <a href="order.html">ORDER YOUR FOOD <i class="fa-solid fa-arrow-right"></i></a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Our Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Get Help</h4>
+                <ul>
+                    <li><a href="contact.html">Customer Support</a></li>
+                    <li><a href="order.html">Place Order</a></li>
+                    <li><a href="track-order.html">Track Order</a></li>
+                    <li><a href="dashboard.html">My Account</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Online Shop</h4>
+                <ul>
+                    <li><a href="menu.html">Pizza</a></li>
+                    <li><a href="menu.html">Burger</a></li>
+                    <li><a href="menu.html">Cake</a></li>
+                    <li><a href="menu.html">Noodles</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fa-brands fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Patil Resto. All Rights Reserved. Made with ❤️ for food lovers.
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Food category filter
+
+        function filterFood(category, button) {
+
+            let cards = document.querySelectorAll(".food-card");
+
+            let buttons = document.querySelectorAll(".filter-btn");
+
+            buttons.forEach(btn => btn.classList.remove("active"));
+
+            button.classList.add("active");
+
+            cards.forEach(card => {
+
+                if (category === "all" || card.dataset.category === category) {
+                    card.classList.remove("hide");
+                } else {
+                    card.classList.add("hide");
+                }
+
+            });
+
+        }
+
+
+        // Mobile navbar
+
+        let menuToggle = document.getElementById("menuToggle");
+
+        let navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("show");
+
+            let icon = menuToggle.querySelector("i");
+
+            if (navLinks.classList.contains("show")) {
+                icon.classList.replace("fa-bars", "fa-xmark");
+            } else {
+                icon.classList.replace("fa-xmark", "fa-bars");
+            }
+
+        });
+
+
+        // Close menu after clicking a link
+
+        document.querySelectorAll("#navLinks a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("show");
+
+                let icon = menuToggle.querySelector("i");
+
+                icon.classList.remove("fa-xmark");
+
+                icon.classList.add("fa-bars");
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

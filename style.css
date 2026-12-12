@@ -1318,3 +1318,708 @@ html, body {
         color: black;
     }
 }
+
+
+/* ===== PATIL RESTO HOMEPAGE HERO REDESIGN ===== */
+
+.id,
+.idd {
+    width: 100%;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #fff8f0, #fce5d5);
+    padding: 100px 6% 50px;
+    box-sizing: border-box;
+}
+
+.banneer_one,
+.banner_two {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.vi,
+.y {
+    width: 52%;
+    margin: 0;
+}
+
+.vi h6,
+.y h6 {
+    color: #b83227;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.vi h1,
+.y h1 {
+    color: #681b16;
+    font-size: 55px;
+    font-weight: 800;
+    margin: 0 0 20px;
+    line-height: 1.15;
+}
+
+.vi p,
+.y p {
+    color: #5d514c;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.ja,
+.pa {
+    width: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ja img,
+.pa img {
+    width: 100%;
+    max-width: 480px;
+    height: 430px;
+    object-fit: contain;
+    margin: 0;
+    filter: drop-shadow(0 18px 18px rgba(80, 30, 20, 0.18));
+    transition: transform 0.4s ease;
+}
+
+.ja img:hover,
+.pa img:hover {
+    transform: scale(1.06) rotate(2deg);
+}
+
+.btn_order {
+    background: #b83227;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 32px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.btn_order a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.btn_order:hover {
+    background: #761e18;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(120, 30, 20, 0.2);
+}
+
+/* Second hero section */
+.idd {
+    background: #fff;
+}
+
+/* Mobile hero layout */
+@media screen and (max-width: 768px) {
+    .id,
+    .idd {
+        min-height: auto;
+        padding: 100px 20px 45px;
+    }
+
+    .banneer_one,
+    .banner_two {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .banner_two {
+        flex-direction: column-reverse;
+    }
+
+    .vi,
+    .y,
+    .ja,
+    .pa {
+        width: 100%;
+    }
+
+    .vi h1,
+    .y h1 {
+        font-size: 36px;
+    }
+
+    .vi p,
+    .y p {
+        font-size: 14px;
+    }
+
+    .vi p br {
+        display: none;
+    }
+
+    .ja img,
+    .pa img {
+        height: 280px;
+        max-width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .vi h1,
+    .y h1 {
+        font-size: 30px;
+    }
+
+    .ja img,
+    .pa img {
+        height: 230px;
+    }
+}
+
+/* ===== PATIL RESTO PREMIUM HOMEPAGE THEME ===== */
+
+body {
+    background-color: #fff8ef;
+    color: #351b1b;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Navbar */
+.menu {
+    background: #651d27;
+}
+
+.menu ul li a {
+    color: #fff8ef;
+}
+
+.menu ul li a:hover {
+    color: #d8b66a;
+}
+
+/* First banner */
+.id {
+    background: linear-gradient(120deg, #3b151b, #781f2b);
+    color: #fff8ef;
+}
+
+.vi h6,
+.y h6 {
+    color: #d8b66a;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.vi h1,
+.y h1 {
+    color: #f3d58b;
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.vi p,
+.y p {
+    color: #f8e9d9;
+    line-height: 1.9;
+}
+
+/* Order buttons */
+.btn_order {
+    background: #c9a45c;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 30px;
+    cursor: pointer;
+}
+
+.btn_order a {
+    color: #351b1b;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Second banner */
+.idd {
+    background: #f7eadb;
+    color: #351b1b;
+}
+
+.pa img,
+.ja img {
+    object-fit: contain;
+}
+
+/* Section headings */
+.main_menu h1,
+.main_gallery h1,
+.test-imonials h1,
+.zz h1 {
+    color: #651d27;
+    letter-spacing: 2px;
+}
+
+/* Gold hover effect */
+.btn_order:hover,
+.btn_order_zero:hover {
+    background: #e0bd75;
+    transition: 0.3s;
+}
+
+/* ===== PATIL RESTO PREMIUM HOMEPAGE THEME ===== */
+
+body {
+    background-color: #fff8ef;
+    color: #351b1b;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Navbar */
+.menu {
+    background: #651d27;
+}
+
+.menu ul li a {
+    color: #fff8ef;
+}
+
+.menu ul li a:hover {
+    color: #d8b66a;
+}
+
+/* First banner */
+.id {
+    background: linear-gradient(120deg, #3b151b, #781f2b);
+    color: #fff8ef;
+}
+
+.vi h6,
+.y h6 {
+    color: #d8b66a;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.vi h1,
+.y h1 {
+    color: #f3d58b;
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.vi p,
+.y p {
+    color: #f8e9d9;
+    line-height: 1.9;
+}
+
+/* Order buttons */
+.btn_order {
+    background: #c9a45c;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 30px;
+    cursor: pointer;
+}
+
+.btn_order a {
+    color: #351b1b;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Second banner */
+.idd {
+    background: #f7eadb;
+    color: #351b1b;
+}
+
+.pa img,
+.ja img {
+    object-fit: contain;
+}
+
+/* Section headings */
+.main_menu h1,
+.main_gallery h1,
+.test-imonials h1,
+.zz h1 {
+    color: #651d27;
+    letter-spacing: 2px;
+}
+
+/* Gold hover effect */
+.btn_order:hover,
+.btn_order_zero:hover {
+    background: #e0bd75;
+    transition: 0.3s;
+}
+
+/* ===== PREMIUM MENU SECTION ===== */
+
+.main_menu {
+    background: #fff8ef;
+    padding: 65px 5%;
+    text-align: center;
+}
+
+.main_menu h1,
+.main_gallery h1 {
+    font-size: 36px;
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.main_menu h1::after,
+.main_gallery h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: #c9a45c;
+    margin: 12px auto;
+}
+
+.sub_menu,
+.sub_gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.types,
+.gallery_types {
+    width: 300px;
+    height: 260px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(53, 27, 27, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.types img,
+.gallery_types img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.types:hover,
+.gallery_types:hover {
+    transform: translateY(-8px);
+}
+
+.types:hover img,
+.gallery_types:hover img {
+    transform: scale(1.08);
+}
+
+/* More button */
+.btn_order_zero {
+    background: #651d27;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 35px;
+    margin: 20px auto;
+    cursor: pointer;
+}
+
+.btn_order_zero a {
+    color: #fff8ef;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ===== PREMIUM GALLERY ===== */
+
+.main_gallery {
+    background: #f7eadb;
+    padding: 65px 5%;
+    text-align: center;
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+    .main_menu,
+    .main_gallery {
+        padding: 40px 15px;
+    }
+
+    .types,
+    .gallery_types {
+        width: 100%;
+        max-width: 340px;
+        height: 230px;
+    }
+
+    .main_menu h1,
+    .main_gallery h1 {
+        font-size: 29px;
+    }
+}
+
+/* ===== RESTAURANT INTERIOR HERO BACKGROUND ===== */
+
+.id {
+    width: 100%;
+    max-width: 100%;
+    min-height: 85vh;
+    height: auto;
+    margin: 0;
+    padding: 70px 5%;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            rgba(25, 10, 10, 0.72),
+            rgba(25, 10, 10, 0.72)
+        ),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+}
+
+.banneer_one {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.vi {
+    color: #fff8ef;
+}
+
+.vi h1 {
+    color: #e6c477;
+    font-size: 55px;
+}
+
+.vi p {
+    color: #fff8ef;
+}
+
+.ja img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .id {
+        min-height: 80vh;
+        padding: 90px 20px 40px;
+    }
+
+    .banneer_one {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .vi h1 {
+        font-size: 36px;
+    }
+
+    .vi p {
+        font-size: 14px;
+    }
+
+    .ja img {
+        width: 260px;
+        height: auto;
+    }
+}
+
+/* ===== PREMIUM SECOND BANNER ===== */
+
+.idd {
+    width: 100%;
+    min-height: 500px;
+    padding: 60px 5%;
+    box-sizing: border-box;
+    background: #f7eadb;
+    display: flex;
+    align-items: center;
+}
+
+.banner_two {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 40px;
+}
+
+.pa {
+    flex: 1;
+    text-align: center;
+}
+
+.pa img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    object-fit: contain;
+}
+
+.y {
+    flex: 1;
+    color: #351b1b;
+    margin: 0;
+}
+
+.y h6 {
+    color: #a77a32;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.y h1 {
+    color: #651d27;
+    font-size: 48px;
+}
+
+.y p {
+    color: #5b4540;
+    line-height: 1.9;
+}
+
+@media (max-width: 768px) {
+    .idd {
+        padding: 40px 20px;
+    }
+
+    .banner_two {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .pa img {
+        max-width: 280px;
+    }
+
+    .y h1 {
+        font-size: 34px;
+    }
+}
+
+/* ===== PREMIUM HEADER / NAVBAR ===== */
+
+.menu {
+    background: #4a151d;
+    min-height: 75px;
+    padding: 0 35px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    border-bottom: 2px solid #c9a45c;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu img {
+    width: 100px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.menu ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu ul li a {
+    color: #fff3df;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.menu ul li a:hover {
+    color: #e5c477;
+}
+
+.menu-toggle {
+    color: #e5c477;
+}
+
+@media (max-width: 768px) {
+    .menu {
+        padding: 0 15px;
+        min-height: 60px;
+    }
+
+    .menu ul {
+        background: #4a151d;
+        border-top: 1px solid #c9a45c;
+    }
+}
+
+/* PATIL-RESTO HERO BRANDING */
+
+.vi {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.vi h6 {
+    color: #e3bd70;
+    font-size: 16px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.vi h1 {
+    color: #f3d58b;
+    font-size: clamp(48px, 7vw, 85px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 10px 0;
+}
+
+.vi h2 {
+    color: #fff8ef;
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.vi p {
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 550px;
+}
+
+.vi .btn_order {
+    margin-top: 20px;
+    padding: 15px 32px;
+}
+
+@media (max-width: 768px) {
+    .vi h1 {
+        font-size: 43px;
+    }
+
+    .vi h2 {
+        font-size: 20px;
+    }
+}
+

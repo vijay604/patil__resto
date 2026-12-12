@@ -1,306 +1,929 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Patil Resto - Admin Dashboard</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
+
+        * {
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        h1 {
-            text-align: center;
-            color: #333;
+        :root {
+            --red: #741f2b;
+            --dark: #35151b;
+            --gold: #d6aa62;
+            --cream: #faf6f0;
         }
 
-        .container {
-            width: 95%;
-            margin: auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            overflow-x: auto;
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: #30231f;
         }
 
-        button {
-            background: #e67e22;
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--dark);
+            padding: 15px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             color: white;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--gold);
+            font-size: 27px;
+        }
+
+        .admin-label {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .nav-actions a {
+            text-decoration: none;
+            color: white;
+            background: #ffffff18;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-left: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-actions a:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            padding: 35px 6% 25px;
+        }
+
+        .page-header span {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .page-header h1 {
+            color: var(--dark);
+            font-size: 32px;
+            margin: 8px 0;
+        }
+
+        .page-header p {
+            color: #81716c;
+            font-size: 13px;
+        }
+
+        /* STAT CARDS */
+
+        .stats {
+            padding: 0 6%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .stat-info p {
+            color: #887a75;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .stat-info h2 {
+            color: var(--dark);
+            font-size: 29px;
+            margin-top: 6px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8e9e6;
+            color: var(--red);
+            font-size: 21px;
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            background: #fff3d9;
+            color: #bd842d;
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            background: #e9e5f8;
+            color: #6650aa;
+        }
+
+        .stat-card:nth-child(4) .stat-icon {
+            background: #e1f5e8;
+            color: #27864b;
+        }
+
+        /* ORDERS CONTAINER */
+
+        .orders-section {
+            padding: 30px 6% 60px;
+        }
+
+        .orders-container {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .orders-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .orders-heading h2 {
+            color: var(--dark);
+            font-size: 21px;
+        }
+
+        .orders-heading p {
+            color: #887a75;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .refresh-btn {
             border: none;
-            padding: 10px 18px;
+            background: var(--red);
+            color: white;
+            padding: 11px 20px;
+            border-radius: 6px;
             cursor: pointer;
-            border-radius: 5px;
-            margin-bottom: 15px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .refresh-btn:hover {
+            background: var(--dark);
+        }
+
+        /* SEARCH AND FILTER */
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 13px;
+            color: #9b8d88;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 11px 12px 11px 40px;
+            border: 1px solid #e5d9d2;
+            border-radius: 7px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .search-box input:focus,
+        .filter-select:focus {
+            border-color: var(--gold);
+        }
+
+        .filter-select {
+            padding: 11px 15px;
+            border: 1px solid #e5d9d2;
+            border-radius: 7px;
+            font-family: inherit;
+            color: var(--dark);
+            outline: none;
+            cursor: pointer;
+            background: white;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 12px;
-            text-align: center;
-            border: 1px solid #ddd;
+            min-width: 1050px;
         }
 
         th {
-            background: #333;
+            background: var(--dark);
             color: white;
+            padding: 15px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
         }
 
-        tr:nth-child(even) {
-            background: #f2f2f2;
+        td {
+            padding: 14px 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee7e2;
+            font-size: 12px;
+            color: #554743;
         }
 
-        select {
-            padding: 7px;
+        tbody tr:hover {
+            background: #fffaf5;
+        }
+
+        .order-id {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .status-select {
+            padding: 7px 9px;
+            border: 1px solid #e5d9d2;
             border-radius: 5px;
+            font-family: inherit;
+            font-size: 11px;
+            cursor: pointer;
+            outline: none;
+            max-width: 125px;
         }
 
         .delete-btn {
-            background: red;
-            margin: 0;
+            background: #b83232;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+            font-family: inherit;
+            transition: 0.3s;
         }
+
+        .delete-btn:hover {
+            background: #831c1c;
+        }
+
+        .empty-message {
+            padding: 35px;
+            color: #887a75;
+            text-align: center;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: var(--dark);
+            color: #d8c7c4;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .footer span {
+            color: var(--gold);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .nav-actions a {
+                display: inline-block;
+                margin: 3px;
+                font-size: 11px;
+            }
+
+            .page-header {
+                padding: 28px 5% 20px;
+            }
+
+            .page-header h1 {
+                font-size: 26px;
+            }
+
+            .stats {
+                padding: 0 5%;
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-info h2 {
+                font-size: 23px;
+            }
+
+            .stat-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 17px;
+            }
+
+            .orders-section {
+                padding: 25px 5% 40px;
+            }
+
+            .orders-container {
+                padding: 16px;
+            }
+
+            .orders-heading h2 {
+                font-size: 18px;
+            }
+
+            .toolbar {
+                flex-direction: column;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+        }
+
+        @media(max-width: 360px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
-    <h1>Patil Resto - Admin Dashboard</h1>
+    <!-- NAVBAR -->
 
-    <div class="container">
+    <nav class="navbar">
 
-        <button onclick="loadOrders()">Refresh Orders</button>
+        <div>
+            <div class="logo">
+                <i class="fa-solid fa-utensils"></i>
+                PATIL RESTO
+            </div>
 
-        <table>
+            <div class="admin-label">ADMINISTRATION PANEL</div>
+        </div>
 
-            <thead>
-                <tr>
-                    <th>Order ID</th>
-                    <th>Customer Name</th>
-                    <th>Phone</th>
-                    <th>Food Item</th>
-                    <th>Quantity</th>
-                    <th>Payment Method</th>
-                    <th>Order Status</th>
-                    <th>Order Created</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+        <div class="nav-actions">
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
 
-            <tbody id="orderTable">
-                <tr>
-                    <td colspan="9">Loading orders...</td>
-                </tr>
-            </tbody>
+            <a href="login.html">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
 
-        </table>
+    </nav>
 
-    </div>
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <span>MANAGEMENT OVERVIEW</span>
+
+        <h1>Admin Dashboard</h1>
+        <button onclick="adminLogout()">Logout</button>
+
+        <p>Manage customer orders, payments and order status from one place.</p>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-info">
+                <p>Total Orders</p>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-receipt"></i>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-info">
+                <p>Pending Orders</p>
+                <h2 id="pendingOrders">0</h2>
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-info">
+                <p>Preparing Orders</p>
+                <h2 id="preparingOrders">0</h2>
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-fire-burner"></i>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-info">
+                <p>Delivered Orders</p>
+                <h2 id="deliveredOrders">0</h2>
+            </div>
+
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ORDERS SECTION -->
+
+    <section class="orders-section">
+
+        <div class="orders-container">
+
+            <div class="orders-heading">
+
+                <div>
+                    <h2><i class="fa-solid fa-clipboard-list"></i> Customer Orders</h2>
+                    <p>View and manage all restaurant orders.</p>
+                </div>
+
+                <button class="refresh-btn" onclick="loadOrders()">
+                    <i class="fa-solid fa-rotate"></i> Refresh Orders
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="toolbar">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by order ID, name or phone..."
+                        oninput="displayOrders()">
+                </div>
+
+                <select id="statusFilter" class="filter-select" onchange="displayOrders()">
+
+                    <option value="All">All Orders</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Preparing">Preparing</option>
+                    <option value="Delivered">Delivered</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ORDERS TABLE -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer Name</th>
+                            <th>Phone</th>
+                            <th>Food Item</th>
+                            <th>Quantity</th>
+                            <th>Payment Method</th>
+                            <th>Order Status</th>
+                            <th>Order Created</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="orderTable">
+
+                        <tr>
+                            <td colspan="9" class="empty-message">
+                                Loading orders...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        © 2026 <span>Patil Resto</span>. All Rights Reserved.
+        Admin Management Panel.
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
 
     <script>
 
-        // Fetch all orders from Spring Boot
-        function loadOrders() {
+        // BACKEND API URL
 
-            fetch("http://https://patil-resto-backend.onrender.com/api/orders")
+        const API_URL = "https://patil-resto-backend.onrender.com/api/orders";
 
-                .then(response => {
-
-                    if (!response.ok) {
-                        throw new Error("Unable to fetch orders");
-                    }
-
-                    return response.json();
-
-                })
-
-                .then(orders => {
-
-                    let table = document.getElementById("orderTable");
-
-                    table.innerHTML = "";
-
-                    if (orders.length === 0) {
-
-                        table.innerHTML = `
-                            <tr>
-                                <td colspan="9">No orders found</td>
-                            </tr>
-                        `;
-
-                        return;
-                    }
-
-                    orders.forEach(order => {
-
-                        let createdDate = order.orderCreated
-                            ? new Date(order.orderCreated).toLocaleString()
-                            : "Not available";
-
-                        let row = `
-                            <tr>
-
-                                <td>${order.id}</td>
-
-                                <td>${order.customerName}</td>
-
-                                <td>${order.phone}</td>
-
-                                <td>${order.foodItem}</td>
-
-                                <td>${order.quantity}</td>
-
-                                <td>${order.paymentMethod || "Not selected"}</td>
-
-                                <td>
-                                    <select onchange="updateOrderStatus(${order.id}, this.value)">
-
-                                        <option value="Pending"
-                                            ${order.status === 'Pending' ? 'selected' : ''}>
-                                            Pending
-                                        </option>
-
-                                        <option value="Preparing"
-                                            ${order.status === 'Preparing' ? 'selected' : ''}>
-                                            Preparing
-                                        </option>
-
-                                        <option value="Delivered"
-                                            ${order.status === 'Delivered' ? 'selected' : ''}>
-                                            Delivered
-                                        </option>
-
-                                    </select>
-                                </td>
-
-                                <td>${createdDate}</td>
-
-                                <td>
-                                    <button class="delete-btn"
-                                        onclick="deleteOrder(${order.id})">
-                                        Delete
-                                    </button>
-                                </td>
-
-                            </tr>
-                        `;
-
-                        table.innerHTML += row;
-
-                    });
-
-                })
-
-                .catch(error => {
-
-                    console.log(error);
-
-                    alert("Unable to load orders. Check Spring Boot.");
-
-                });
-
-        }
+        let allOrders = [];
 
 
-        // Delete order
-        function deleteOrder(id) {
+        // LOAD ALL ORDERS
 
-            if (confirm("Are you sure you want to delete this order?")) {
+        async function loadOrders() {
 
-                fetch("http://https://patil-resto-backend.onrender.com/api/orders/" + id, {
+            let table = document.getElementById("orderTable");
 
-                    method: "DELETE"
+            table.innerHTML = `
+                <tr>
+                    <td colspan="9" class="empty-message">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        Loading orders...
+                    </td>
+                </tr>
+            `;
 
-                })
+            try {
 
-                .then(response => {
+                const response = await fetch(API_URL);
 
-                    if (!response.ok) {
-                        throw new Error("Delete failed");
-                    }
+                if (!response.ok) {
+                    throw new Error("Unable to fetch orders");
+                }
 
-                    return response.text();
+                allOrders = await response.json();
 
-                })
+                updateStatistics();
 
-                .then(message => {
+                displayOrders();
 
-                    alert(message);
+            } catch (error) {
 
-                    loadOrders();
+                console.error(error);
 
-                })
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="empty-message">
+                            Unable to load orders. Please check your backend connection.
+                        </td>
+                    </tr>
+                `;
 
-                .catch(error => {
-
-                    alert("Unable to delete order");
-
-                    console.log(error);
-
-                });
+                updateStatistics();
 
             }
 
         }
 
 
-        // Update order status
-        function updateOrderStatus(id, status) {
+        // UPDATE STATISTICS
 
-            fetch("https://patil-resto-backend.onrender.com/api/orders/" + id, {
+        function updateStatistics() {
 
-                method: "PUT",
+            document.getElementById("totalOrders").textContent = allOrders.length;
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+            document.getElementById("pendingOrders").textContent =
+                allOrders.filter(order =>
+                    (order.status || "Pending").toLowerCase() === "pending"
+                ).length;
 
-                body: JSON.stringify({
-                    status: status
-                })
+            document.getElementById("preparingOrders").textContent =
+                allOrders.filter(order =>
+                    (order.status || "").toLowerCase() === "preparing"
+                ).length;
 
-            })
+            document.getElementById("deliveredOrders").textContent =
+                allOrders.filter(order =>
+                    (order.status || "").toLowerCase() === "delivered"
+                ).length;
 
-            .then(response => {
+        }
 
-                if (!response.ok) {
-                    throw new Error("Failed to update order status");
-                }
 
-                return response.json();
+        // DISPLAY AND SEARCH ORDERS
 
-            })
+        function displayOrders() {
 
-            .then(data => {
+            let table = document.getElementById("orderTable");
 
-                alert("Order status updated successfully!");
+            let searchValue = document.getElementById("searchInput")
+                .value.toLowerCase().trim();
 
-                loadOrders();
+            let statusValue = document.getElementById("statusFilter").value;
 
-            })
+            let filteredOrders = allOrders.filter(order => {
 
-            .catch(error => {
+                let searchText = [
+                    order.id,
+                    order.customerName,
+                    order.phone,
+                    order.foodItem
+                ].join(" ").toLowerCase();
 
-                alert("Unable to update order status");
+                let matchesSearch = searchText.includes(searchValue);
 
-                console.log(error);
+                let currentStatus = (order.status || "Pending").toLowerCase();
+
+                let matchesStatus =
+                    statusValue === "All" ||
+                    currentStatus === statusValue.toLowerCase();
+
+                return matchesSearch && matchesStatus;
+
+            });
+
+            table.innerHTML = "";
+
+            if (filteredOrders.length === 0) {
+
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="empty-message">
+                            <i class="fa-solid fa-box-open"></i>
+                            <br><br>
+                            No orders found.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            filteredOrders.forEach(order => {
+
+                let createdDate = order.orderCreated
+                    ? new Date(order.orderCreated).toLocaleString()
+                    : "Not available";
+
+                let currentStatus = order.status || "Pending";
+
+                let row = document.createElement("tr");
+
+                row.innerHTML = `
+
+                    <td class="order-id">#${escapeHTML(order.id)}</td>
+
+                    <td>${escapeHTML(order.customerName)}</td>
+
+                    <td>${escapeHTML(order.phone)}</td>
+
+                    <td>${escapeHTML(order.foodItem)}</td>
+
+                    <td>${escapeHTML(order.quantity)}</td>
+
+                    <td>${escapeHTML(order.paymentMethod || "Not selected")}</td>
+
+                    <td>
+                        <select class="status-select"
+                            onchange="updateOrderStatus(${JSON.stringify(order.id)}, this.value)">
+
+                            <option value="Pending"
+                                ${currentStatus.toLowerCase() === "pending" ? "selected" : ""}>
+                                Pending
+                            </option>
+
+                            <option value="Preparing"
+                                ${currentStatus.toLowerCase() === "preparing" ? "selected" : ""}>
+                                Preparing
+                            </option>
+
+                            <option value="Delivered"
+                                ${currentStatus.toLowerCase() === "delivered" ? "selected" : ""}>
+                                Delivered
+                            </option>
+
+                        </select>
+                    </td>
+
+                    <td>${escapeHTML(createdDate)}</td>
+
+                    <td>
+                        <button class="delete-btn"
+                            onclick="deleteOrder(${JSON.stringify(order.id)})">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </button>
+                    </td>
+
+                `;
+
+                table.appendChild(row);
 
             });
 
         }
 
 
-        // Automatically load orders when page opens
+        // ESCAPE DYNAMIC TEXT BEFORE DISPLAYING
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function(character) {
+
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[character];
+
+            });
+
+        }
+
+
+        // DELETE ORDER
+
+        async function deleteOrder(id) {
+
+            if (!confirm("Are you sure you want to delete this order?")) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(API_URL + "/" + encodeURIComponent(id), {
+                    method: "DELETE"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Delete failed");
+                }
+
+                alert("Order deleted successfully!");
+
+                await loadOrders();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Unable to delete order. Please try again.");
+
+            }
+
+        }
+
+
+        // UPDATE ORDER STATUS
+
+        async function updateOrderStatus(id, status) {
+
+            try {
+
+                const response = await fetch(API_URL + "/" + encodeURIComponent(id), {
+
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        status: status
+                    })
+
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to update order status");
+                }
+
+                alert("Order status updated successfully!");
+
+                await loadOrders();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Unable to update order status.");
+
+                await loadOrders();
+
+            }
+
+        }
+
+
+        // AUTOMATICALLY LOAD ORDERS
+
         loadOrders();
 
     </script>
-
+<script>
+    if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+        window.location.href = "admin-login.html";
+    }
+</script>
+<script>
+    function adminLogout() {
+        sessionStorage.removeItem("adminLoggedIn");
+        window.location.href = "admin-login.html";
+    }
+</script>
 </body>
-
 </html>

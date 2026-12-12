@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Juices | Patil Resto</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #fffaf3;
+    color: #30201d;
+}
+
+header {
+    background: #651f2b;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0002;
+}
+
+.logo {
+    color: #f5d58b;
+    font-size: 27px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover { color: #f5d58b; }
+
+.menu-toggle {
+    display: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 490px;
+    background:
+        linear-gradient(90deg, rgba(30,18,12,.82), rgba(30,18,12,.2)),
+        url("https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero small {
+    color: #f5d58b;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    color: white;
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.1;
+    margin: 18px 0;
+}
+
+.hero p {
+    color: #fff4e9;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    background: #e5b85c;
+    color: #40151d;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* INTRO */
+.intro {
+    text-align: center;
+    padding: 65px 20px 25px;
+}
+
+.intro span {
+    color: #a46a24;
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.intro h2 {
+    font-size: 38px;
+    color: #651f2b;
+    margin: 12px 0;
+}
+
+.intro p {
+    color: #76645e;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.7;
+}
+
+/* FILTERS */
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 30px 15px;
+}
+
+.filter-btn {
+    border: 1px solid #651f2b;
+    background: transparent;
+    color: #651f2b;
+    padding: 10px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #651f2b;
+    color: white;
+}
+
+/* JUICE CARDS */
+.menu-container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 10px 25px 75px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.juice-card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px #45151b12;
+    transition: .3s;
+}
+
+.juice-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px #45151b22;
+}
+
+.juice-card img {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+}
+
+.juice-info { padding: 22px; }
+
+.juice-info h3 {
+    color: #651f2b;
+    font-size: 21px;
+    margin-bottom: 9px;
+}
+
+.juice-info p {
+    color: #786963;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 45px;
+}
+
+.juice-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.price {
+    color: #9b641f;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.order-btn {
+    background: #651f2b;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.order-btn:hover { background: #a46a24; }
+
+.no-items {
+    display: none;
+    text-align: center;
+    color: #76645e;
+    padding: 30px;
+    grid-column: 1 / -1;
+}
+
+/* CART MESSAGE */
+.cart-message {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #651f2b;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px #0003;
+    z-index: 200;
+    display: none;
+    font-weight: 600;
+}
+
+/* CTA */
+.cta {
+    background: #651f2b;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.cta h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #f2dfe0;
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+footer {
+    background: #32151b;
+    color: #eee0dc;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 14px;
+}
+
+footer span { color: #f5d58b; }
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    header { padding: 15px 6%; }
+
+    .menu-toggle { display: block; }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #651f2b;
+        flex-direction: column;
+        padding: 25px;
+        gap: 22px;
+    }
+
+    nav.show { display: flex; }
+
+    .hero { min-height: 420px; }
+
+    .menu-container { grid-template-columns: 1fr; }
+
+    .intro h2 { font-size: 30px; }
+
+    .cart-message {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Patil Resto</a>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <nav id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="menu.html">MENU</a>
+        <a href="order.html">ORDER</a>
+        <a href="cart.html">CART 🛒</a>
+        <a href="contact.html">CONTACT</a>
+        <a href="dashboard.html">MY ACCOUNT</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <small>FRESHNESS IN EVERY SIP</small>
+        <h1>Fresh, Fruity & Full of Life!</h1>
+        <p>
+            Refresh your day with our delicious collection of fresh fruit
+            juices, refreshing coolers and healthy drinks.
+            Made to bring freshness to every moment.
+        </p>
+        <a href="#juice-menu" class="btn">Explore Fresh Juices</a>
+    </div>
+</section>
+
+<section class="intro" id="juice-menu">
+    <span>FRESH FROM OUR KITCHEN</span>
+    <h2>Discover Your Favourite Juice</h2>
+    <p>
+        Enjoy refreshing fruit flavours prepared with love.
+        Choose your favourite drink and make every sip special.
+    </p>
+</section>
+
+<div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="fruit">Fruit Juices</button>
+    <button class="filter-btn" data-filter="citrus">Citrus</button>
+    <button class="filter-btn" data-filter="special">Special Drinks</button>
+    <button class="filter-btn" data-filter="healthy">Healthy</button>
+</div>
+
+<section class="menu-container">
+
+    <div class="juice-card" data-category="fruit">
+        <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=85" alt="Fresh orange juice">
+        <div class="juice-info">
+            <h3>Fresh Orange Juice</h3>
+            <p>Freshly squeezed orange juice with a naturally sweet and tangy taste.</p>
+            <div class="juice-bottom">
+                <span class="price">₹80</span>
+                <button class="order-btn add-to-cart" data-name="Fresh Orange Juice" data-price="80">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="juice-card" data-category="fruit">
+        <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=800&q=85" alt="Watermelon juice">
+        <div class="juice-info">
+            <h3>Watermelon Juice</h3>
+            <p>Refreshing watermelon juice, perfect for a hot summer afternoon.</p>
+            <div class="juice-bottom">
+                <span class="price">₹70</span>
+                <button class="order-btn add-to-cart" data-name="Watermelon Juice" data-price="70">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="juice-card" data-category="citrus">
+        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=800&q=85" alt="Lemon drink">
+        <div class="juice-info">
+            <h3>Fresh Lemon Juice</h3>
+            <p>A refreshing lemon drink with a perfect balance of sweet and tangy.</p>
+            <div class="juice-bottom">
+                <span class="price">₹50</span>
+                <button class="order-btn add-to-cart" data-name="Fresh Lemon Juice" data-price="50">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="juice-card" data-category="fruit">
+        <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=800&q=85" alt="Mango juice">
+        <div class="juice-info">
+            <h3>Mango Juice</h3>
+            <p>Delicious mango drink packed with the sweetness of ripe mangoes.</p>
+            <div class="juice-bottom">
+                <span class="price">₹90</span>
+                <button class="order-btn add-to-cart" data-name="Mango Juice" data-price="90">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="juice-card" data-category="healthy">
+        <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=800&q=85" alt="Green juice">
+        <div class="juice-info">
+            <h3>Green Detox Juice</h3>
+            <p>A refreshing blend of green ingredients for a light and fresh drink.</p>
+            <div class="juice-bottom">
+                <span class="price">₹110</span>
+                <button class="order-btn add-to-cart" data-name="Green Detox Juice" data-price="110">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="juice-card" data-category="fruit">
+        <img src="https://images.unsplash.com/photo-1603569283847-aa295f0d016a?auto=format&fit=crop&w=800&q=85" alt="Pomegranate juice">
+        <div class="juice-info">
+            <h3>Pomegranate Juice</h3>
+            <p>Rich, colourful and delicious pomegranate juice with fruity flavour.</p>
+            <div class="juice-bottom">
+                <span class="price">₹120</span>
+                <button class="order-btn add-to-cart" data-name="Pomegranate Juice" data-price="120">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="juice-card" data-category="special">
+        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=85" alt="Mixed fruit drink">
+        <div class="juice-info">
+            <h3>Mixed Fruit Juice</h3>
+            <p>A delightful combination of different fruit flavours in one glass.</p>
+            <div class="juice-bottom">
+                <span class="price">₹100</span>
+                <button class="order-btn add-to-cart" data-name="Mixed Fruit Juice" data-price="100">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="juice-card" data-category="citrus">
+        <img src="https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&w=800&q=85" alt="Pineapple juice">
+        <div class="juice-info">
+            <h3>Pineapple Juice</h3>
+            <p>Tropical pineapple juice with a bright and refreshing flavour.</p>
+            <div class="juice-bottom">
+                <span class="price">₹90</span>
+                <button class="order-btn add-to-cart" data-name="Pineapple Juice" data-price="90">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="juice-card" data-category="special">
+        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=85" alt="Fresh mint cooler">
+        <div class="juice-info">
+            <h3>Mint Cooler</h3>
+            <p>A cool and refreshing mint drink to brighten up your day.</p>
+            <div class="juice-bottom">
+                <span class="price">₹80</span>
+                <button class="order-btn add-to-cart" data-name="Mint Cooler" data-price="80">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <p class="no-items" id="noItems">No items found in this category.</p>
+
+</section>
+
+<section class="cta">
+    <h2>Stay Fresh. Stay Refreshed!</h2>
+    <p>Enjoy your favourite fresh juice at Patil Resto.</p>
+    <a href="cart.html" class="btn">View Your Cart 🛒</a>
+</section>
+
+<div class="cart-message" id="cartMessage"></div>
+
+<footer>
+    <p>© 2026 <span>Patil Resto</span>. All Rights Reserved.</p>
+    <p>Made with ❤️ for food lovers.</p>
+</footer>
+
+<script>
+
+/* MOBILE NAVBAR */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+    menuToggle.textContent = navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+document.querySelectorAll("#navLinks a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+    });
+});
+
+/* FILTER FUNCTIONALITY */
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const juiceCards = document.querySelectorAll(".juice-card");
+const noItems = document.getElementById("noItems");
+
+filterButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+
+        filterButtons.forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const selected = button.getAttribute("data-filter");
+        let visibleCount = 0;
+
+        juiceCards.forEach(function(card) {
+            if (selected === "all" || card.getAttribute("data-category") === selected) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        noItems.style.display = visibleCount === 0 ? "block" : "none";
+    });
+});
+
+/* ADD TO CART FUNCTIONALITY */
+
+document.querySelectorAll(".add-to-cart").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        let name = button.getAttribute("data-name");
+        let price = Number(button.getAttribute("data-price"));
+
+        let card = button.closest(".juice-card");
+        let image = card.querySelector("img").src;
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        let existingItem = cart.find(function(item) {
+            return item.name === name;
+        });
+
+        if (existingItem) {
+            existingItem.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1,
+                image: image
+            });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        let message = document.getElementById("cartMessage");
+        message.textContent = name + " added to cart successfully!";
+        message.style.display = "block";
+
+        setTimeout(function() {
+            message.style.display = "none";
+        }, 2500);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

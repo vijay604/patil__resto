@@ -1,167 +1,674 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Customer Dashboard - Patil Resto</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #fff8f0;
+
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
+
+        :root {
+            --red: #741f2b;
+            --dark-red: #50131d;
+            --gold: #d6aa62;
+            --cream: #faf6f0;
+            --white: #ffffff;
+            --muted: #827773;
+        }
+
+      body {
+    font-family: 'DM Sans', Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    color: #30231f;
+}
+
+        /* HEADER */
 
         header {
-            background: #b83227;
+            background: linear-gradient(120deg, #50131d, #862c38);
             color: white;
-            text-align: center;
-            padding: 20px;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 18px rgba(50, 15, 20, 0.2);
         }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .header-right {
+            color: #f4ded5;
+            font-size: 14px;
+        }
+
+        /* MAIN CONTAINER */
 
         .container {
-            width: 80%;
-            margin: 40px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px #ccc;
-            overflow-x: auto;
+            width: 88%;
+            max-width: 1250px;
+            margin: 35px auto 60px;
         }
 
-        h2 {
-            color: #b83227;
-        }
+        /* WELCOME BANNER */
 
-        .details {
-            line-height: 2;
-            font-size: 18px;
-        }
+        .welcome-banner {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(64, 13, 24, 0.95),
+                    rgba(104, 30, 43, 0.78)
+                ),
+                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85");
 
-        button {
-            background: #b83227;
+            background-size: cover;
+            background-position: center;
             color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 5px;
+            padding: 48px 42px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(70, 20, 25, 0.16);
         }
 
-        button:hover {
-            background: #8f211a;
+        .welcome-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-banner h1 span {
+            color: var(--gold);
+        }
+
+        .welcome-banner p {
+            color: #f1ded9;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 3px;
+            background: var(--gold);
+            margin: 18px 0;
+        }
+
+        /* SECTION */
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: var(--dark-red);
+            margin-bottom: 18px;
+        }
+
+        /* PROFILE CARD */
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid #eee4da;
+            border-radius: 16px;
+            padding: 26px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 22px rgba(70, 30, 20, 0.08);
+        }
+
+        .profile-heading {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .profile-icon {
+            width: 55px;
+            height: 55px;
+            background: #f5e9e4;
+            color: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 25px;
+        }
+
+        .profile-heading h3 {
+            font-size: 19px;
+            color: var(--dark-red);
+        }
+
+        .profile-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .detail-box {
+            background: #fcf8f3;
+            padding: 17px;
+            border-radius: 10px;
+            border: 1px solid #f0e7df;
+            min-width: 0;
+        }
+
+        .detail-box small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .detail-box strong {
+            color: #392722;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        /* ORDER SECTION */
+
+        .orders-card {
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid #eee4da;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 6px 22px rgba(70, 30, 20, 0.08);
+        }
+
+        .orders-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .orders-heading h2 {
+            margin-bottom: 0;
+        }
+
+        .order-count {
+            background: #f5e9e4;
+            color: var(--red);
+            border-radius: 30px;
+            padding: 8px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 20px;
-            background: white;
+            min-width: 750px;
+        }
+
+        thead {
+            background: #f8f0e9;
         }
 
         th {
-            background: #b83227;
-            color: white;
-            padding: 14px;
+            color: var(--dark-red);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 16px 12px;
+            text-align: center;
+            white-space: nowrap;
         }
 
         td {
-            padding: 12px;
+            padding: 16px 12px;
             text-align: center;
-            border-bottom: 1px solid #ddd;
+            border-bottom: 1px solid #f0e9e2;
+            font-size: 13px;
+            color: #51423d;
         }
 
-        tr:hover {
-            background: #fff0e8;
+        tbody tr:hover {
+            background: #fdf9f5;
         }
 
-        table button {
-            padding: 8px 12px;
+        .track-btn {
+            background: var(--red);
+            color: white;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
         }
+
+        .track-btn:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+        }
+
+        .message-cell {
+            padding: 30px;
+            color: var(--muted);
+        }
+
+        /* ACTION BUTTONS */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .action-btn {
+            padding: 13px 22px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .home-btn {
+            background: var(--red);
+            color: white;
+        }
+
+        .home-btn:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+        }
+
+        .password-btn {
+            background: #f0dfc5;
+            color: #5b391c;
+        }
+
+        .password-btn:hover {
+            background: #e6cda8;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: white;
+            color: var(--red);
+            border: 1px solid #d9b9b5;
+        }
+
+        .logout-btn:hover {
+            background: #fff0ed;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #35151b;
+            color: #e8d7d2;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* MOBILE RESPONSIVE */
 
         @media (max-width: 768px) {
+
+            header {
+                padding: 18px 5%;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
             .container {
-                width: 90%;
-                padding: 15px;
-                margin: 20px auto;
+                width: 92%;
+                margin: 22px auto 40px;
+            }
+
+            .welcome-banner {
+                padding: 30px 22px;
+                border-radius: 13px;
+            }
+
+            .welcome-banner h1 {
+                font-size: 27px;
+            }
+
+            .welcome-banner p {
+                font-size: 13px;
+            }
+
+            .profile-card,
+            .orders-card {
+                padding: 19px 15px;
+                border-radius: 13px;
+            }
+
+            .profile-details {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .detail-box {
+                padding: 14px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            .orders-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .table-wrapper {
+                overflow: visible;
             }
 
             table {
-                min-width: 750px;
+                min-width: 0;
+                border-collapse: separate;
+                border-spacing: 0 12px;
             }
 
-            .details {
-                font-size: 15px;
+            thead {
+                display: none;
+            }
+
+            tbody tr {
+                display: block;
+                background: #fcf8f3;
+                border: 1px solid #eee4da;
+                border-radius: 10px;
+                padding: 8px 14px;
+                margin-bottom: 13px;
+            }
+
+            tbody td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                text-align: right;
+                padding: 11px 2px;
+                border-bottom: 1px solid #eee4da;
+                font-size: 13px;
+                overflow-wrap: anywhere;
+            }
+
+            tbody td:last-child {
+                border-bottom: none;
+            }
+
+            tbody td::before {
+                content: attr(data-label);
+                color: var(--red);
+                font-weight: 700;
+                text-align: left;
+                flex-shrink: 0;
+            }
+
+            tbody td.message-cell {
+                display: block;
+                text-align: center;
+            }
+
+            tbody td.message-cell::before {
+                content: none;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+                padding: 14px;
             }
         }
+
+        @media (max-width: 380px) {
+
+            .welcome-banner h1 {
+                font-size: 23px;
+            }
+
+            .profile-heading h3 {
+                font-size: 17px;
+            }
+        }
+
     </style>
+
 </head>
 
 <body>
 
+    <!-- HEADER -->
+
     <header>
-        <h1>Patil Resto</h1>
-        <h2 style="color:white;">Customer Dashboard</h2>
-    </header>
 
-    <div class="container">
-
-        <h2>Welcome!</h2>
-
-        <div class="details">
-            <p><b>Customer ID:</b> <span id="customerId"></span></p>
-
-            <p><b>Name:</b> <span id="customerName"></span></p>
-
-            <p><b>Email:</b> <span id="customerEmail"></span></p>
+        <div class="logo">
+            PATIL <span>RESTO</span>
         </div>
 
-        <hr>
+        <div class="header-right">
+    Welcome Back, <span id="headerCustomerName">Customer</span>!
+</div>
 
-        <h2>My Previous Orders</h2>
+    </header>
 
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Order ID</th>
-                    <th>Food Item</th>
-                    <th>Quantity</th>
-                    <th>Payment</th>
-                    <th>Status</th>
-                    <th>Order Date</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
 
-            <tbody id="orderTable">
-                <tr>
-                    <td colspan="7">Loading orders...</td>
-                </tr>
-            </tbody>
-        </table>
+    <main class="container">
 
-        <br>
+        <!-- WELCOME BANNER -->
 
-        <button onclick="goHome()">Back to Home</button>
+        <section class="welcome-banner">
 
-        <button onclick="logout()">Logout</button>
+            <h1>
+                Welcome, <span id="welcomeName">Customer</span>!
+            </h1>
 
-        <button onclick="changePassword()">Change Password</button>
+            <div class="gold-line"></div>
 
-    </div>
+            <p>
+                Your favourite food, your favourite place.
+                <br>
+                Manage your profile and keep track of your delicious orders.
+            </p>
+
+        </section>
+
+
+        <!-- PROFILE -->
+
+        <section class="profile-card">
+
+            <div class="profile-heading">
+
+                <div class="profile-icon">👤</div>
+
+                <div>
+                    <h3>My Profile</h3>
+                    <p>Your personal account information</p>
+                </div>
+
+            </div>
+
+
+            <div class="profile-details">
+
+                <div class="detail-box">
+                    <small>Customer ID</small>
+                    <strong id="customerId"></strong>
+                </div>
+
+                <div class="detail-box">
+                    <small>Full Name</small>
+                    <strong id="customerName"></strong>
+                </div>
+
+                <div class="detail-box">
+                    <small>Email Address</small>
+                    <strong id="customerEmail"></strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PREVIOUS ORDERS -->
+
+        <section class="orders-card">
+
+            <div class="orders-heading">
+
+                <h2 class="section-title">My Previous Orders</h2>
+
+                <div class="order-count">
+                    Total Orders: <span id="totalOrders">0</span>
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Food Item</th>
+                            <th>Quantity</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Order Date</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="orderTable">
+
+                        <tr>
+                            <td colspan="7" class="message-cell">
+                                Loading your orders...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="actions">
+
+            <button class="action-btn home-btn" onclick="goHome()">
+                ← Back to Home
+            </button>
+
+            <button class="action-btn password-btn" onclick="changePassword()">
+                🔒 Change Password
+            </button>
+
+            <button class="action-btn logout-btn" onclick="logout()">
+                Logout →
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 <span>Patil Resto</span>. All Rights Reserved.
+        Made with ❤️ for food lovers.
+
+    </footer>
+
 
     <script>
 
         // Get customer details from localStorage
 
         let id = localStorage.getItem("customerId");
+
         let name = localStorage.getItem("customerName");
+
         let email = localStorage.getItem("customerEmail");
+
 
         // Check whether customer is logged in
 
-        if (!id || !name || !email) {
+        if (!id || !email) {
 
             alert("Please login first!");
 
@@ -171,15 +678,21 @@
 
             // Display customer details
 
+            name = name || "Customer";
+
             document.getElementById("customerId").textContent = id;
 
             document.getElementById("customerName").textContent = name;
 
             document.getElementById("customerEmail").textContent = email;
 
+            document.getElementById("welcomeName").textContent = name;
+            document.getElementById("headerCustomerName").textContent = name;
+
             // Load customer's previous orders
 
             loadCustomerOrders();
+
         }
 
 
@@ -194,6 +707,7 @@
             localStorage.removeItem("customerEmail");
 
             window.location.href = "login.html";
+
         }
 
 
@@ -201,7 +715,7 @@
 
         function loadCustomerOrders() {
 
-            fetch("https://patil-resto-backend.onrender.com/api/orders/customer/" + id)
+            fetch("https://patil-resto-backend.onrender.com/api/orders/customer/" + encodeURIComponent(id))
 
                 .then(response => {
 
@@ -219,43 +733,91 @@
 
                     table.innerHTML = "";
 
+                    if (!Array.isArray(orders)) {
+                        throw new Error("Invalid order response");
+                    }
+
+                    document.getElementById("totalOrders").textContent = orders.length;
+
                     if (orders.length === 0) {
 
                         table.innerHTML =
-                            "<tr><td colspan='7'>No previous orders found!</td></tr>";
+                            "<tr><td colspan='7' class='message-cell'>No previous orders found!</td></tr>";
 
                         return;
+
                     }
+
 
                     orders.forEach(order => {
 
-                        let row = `
-                            <tr>
-                                <td>${order.id}</td>
+                        let row = document.createElement("tr");
 
-                                <td>${order.foodItem}</td>
+                        const values = [
+                            {
+                                label: "Order ID",
+                                value: "#" + (order.id ?? "")
+                            },
+                            {
+                                label: "Food Item",
+                                value: order.foodItem ?? "N/A"
+                            },
+                            {
+                                label: "Quantity",
+                                value: order.quantity ?? "N/A"
+                            },
+                            {
+                                label: "Payment",
+                                value: order.paymentMethod ?? "N/A"
+                            },
+                            {
+                                label: "Status",
+                                value: order.status ?? "N/A"
+                            },
+                            {
+                                label: "Order Date",
+                                value: order.orderCreated
+                                    ? new Date(order.orderCreated).toLocaleString("en-IN")
+                                    : "N/A"
+                            }
+                        ];
 
-                                <td>${order.quantity}</td>
+                        values.forEach(item => {
 
-                                <td>${order.paymentMethod}</td>
+                            const cell = document.createElement("td");
 
-                                <td>${order.status}</td>
+                            cell.setAttribute("data-label", item.label);
 
-                                <td>
-                                    ${order.orderCreated
-                                        ? new Date(order.orderCreated).toLocaleString("en-IN")
-                                        : ""}
-                                </td>
+                            cell.textContent = item.value;
 
-                                <td>
-                                    <button onclick="trackOrder(${order.id})">
-                                        Track Order
-                                    </button>
-                                </td>
-                            </tr>
-                        `;
+                            row.appendChild(cell);
 
-                        table.innerHTML += row;
+                        });
+
+
+                        // Track order button
+
+                        const actionCell = document.createElement("td");
+
+                        actionCell.setAttribute("data-label", "Action");
+
+                        const trackButton = document.createElement("button");
+
+                        trackButton.className = "track-btn";
+
+                        trackButton.textContent = "Track Order";
+
+                        trackButton.addEventListener("click", function() {
+
+                            trackOrder(order.id);
+
+                        });
+
+                        actionCell.appendChild(trackButton);
+
+                        row.appendChild(actionCell);
+
+                        table.appendChild(row);
 
                     });
 
@@ -264,11 +826,12 @@
                 .catch(error => {
 
                     document.getElementById("orderTable").innerHTML =
-                        "<tr><td colspan='7'>Unable to load orders!</td></tr>";
+                        "<tr><td colspan='7' class='message-cell'>Unable to load orders! Please try again later.</td></tr>";
 
                     console.log(error);
 
                 });
+
         }
 
 
@@ -276,7 +839,8 @@
 
         function trackOrder(orderId) {
 
-            window.location.href = "track-order.html?id=" + orderId;
+            window.location.href = "track-order.html?id=" + encodeURIComponent(orderId);
+
         }
 
 
@@ -285,6 +849,7 @@
         function goHome() {
 
             window.location.href = "index.html";
+
         }
 
 
@@ -293,6 +858,7 @@
         function changePassword() {
 
             window.location.href = "change-password.html";
+
         }
 
     </script>

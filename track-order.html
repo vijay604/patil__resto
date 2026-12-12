@@ -1,341 +1,561 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Track Order - Patil Resto</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Order | Patil Resto</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #fff8f0;
-            margin: 0;
-            padding: 0;
-            color: #333;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
 
-        h1 {
-            background: #b83227;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin: 0;
-        }
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(32, 12, 15, .78), rgba(32, 12, 15, .78)),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #33211e;
+}
 
-        .container {
-            width: 90%;
-            max-width: 650px;
-            margin: 35px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-        }
+/* NAVBAR */
+header {
+    background: rgba(76, 22, 32, .95);
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 15px #0003;
+}
 
-        h2 {
-            text-align: center;
-            color: #b83227;
-        }
+.logo {
+    color: #f5d58b;
+    font-size: 27px;
+    font-weight: 800;
+    text-decoration: none;
+}
 
-        form {
-            display: flex;
-            gap: 10px;
-            margin: 25px 0;
-        }
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
 
-        input {
-            flex: 1;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 16px;
-            min-width: 0;
-        }
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
 
-        button {
-            background: #b83227;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 15px;
-        }
+.nav-links a:hover {
+    color: #f5d58b;
+}
 
-        button:hover {
-            background: #92251d;
-        }
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 55px 20px 30px;
+    color: white;
+}
 
-        #orderDetails {
-            margin-top: 25px;
-        }
+.hero .tag {
+    color: #f5d58b;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
 
-        .details {
-            background: #fff8f0;
-            padding: 18px;
-            border-radius: 8px;
-            line-height: 2;
-        }
+.hero h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 15px 0;
+}
 
-        .details p {
-            margin: 5px 0;
-        }
+.hero p {
+    color: #f5e9e2;
+    font-size: 16px;
+}
 
-        .status {
-            color: #b83227;
-            font-weight: bold;
-        }
+/* MAIN CONTAINER */
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 10px auto 55px;
+    background: #fffaf3;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0,0,0,.3);
+}
 
-        .timeline {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 30px;
-            text-align: center;
-        }
+.container h2 {
+    text-align: center;
+    color: #651f2b;
+    margin-bottom: 10px;
+    font-size: 27px;
+}
 
-        .step {
-            flex: 1;
-            position: relative;
-        }
+.subtitle {
+    text-align: center;
+    color: #806d64;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
 
-        .circle {
-            width: 30px;
-            height: 30px;
-            background: #ccc;
-            border-radius: 50%;
-            margin: auto;
-            line-height: 30px;
-            color: white;
-            font-weight: bold;
-        }
+/* TRACK FORM */
+form {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+}
 
-        .step.active .circle {
-            background: #b83227;
-        }
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #d9c8bb;
+    border-radius: 9px;
+    font-size: 16px;
+    outline: none;
+    background: white;
+}
 
-        .step p {
-            font-size: 13px;
-            font-weight: bold;
-        }
+input:focus {
+    border-color: #a46a24;
+    box-shadow: 0 0 0 3px #e5b85c33;
+}
 
-        .message {
-            text-align: center;
-            margin-top: 20px;
-            color: #b83227;
-            font-weight: bold;
-        }
+button {
+    background: #651f2b;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: .3s;
+}
 
-        .home-btn {
-            display: block;
-            margin: 25px auto 0;
-            background: #333;
-        }
+button:hover {
+    background: #a46a24;
+    transform: translateY(-2px);
+}
 
-        @media (max-width: 500px) {
-            .container {
-                width: 85%;
-                padding: 18px;
-            }
+/* ORDER DETAILS */
+#orderDetails {
+    margin-top: 30px;
+}
 
-            form {
-                flex-direction: column;
-            }
+.details {
+    background: white;
+    border: 1px solid #eee1d5;
+    padding: 25px;
+    border-radius: 14px;
+    line-height: 2.3;
+    margin-top: 20px;
+}
 
-            .timeline {
-                gap: 5px;
-            }
+.details p {
+    border-bottom: 1px solid #f0e8df;
+    padding: 5px 0;
+    overflow-wrap: anywhere;
+}
 
-            .step p {
-                font-size: 11px;
-            }
-        }
-    </style>
+.details p:last-child {
+    border-bottom: none;
+}
+
+.details b {
+    color: #651f2b;
+}
+
+.status {
+    display: inline-block;
+    background: #f7e9c9;
+    color: #8a5a13;
+    padding: 2px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* TIMELINE */
+.timeline-title {
+    margin-top: 35px;
+}
+
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 35px;
+    position: relative;
+    text-align: center;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: 16%;
+    right: 16%;
+    height: 4px;
+    background: #e4d8cc;
+    z-index: 0;
+}
+
+.step {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.circle {
+    width: 38px;
+    height: 38px;
+    background: #d5c9c0;
+    border-radius: 50%;
+    margin: auto;
+    line-height: 38px;
+    color: white;
+    font-weight: bold;
+    border: 3px solid #fffaf3;
+}
+
+.step.active .circle {
+    background: #651f2b;
+    box-shadow: 0 0 0 4px #e5b85c66;
+}
+
+.step p {
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+    color: #78665e;
+}
+
+.step.active p {
+    color: #651f2b;
+}
+
+/* MESSAGES */
+.message {
+    text-align: center;
+    margin: 20px 0;
+    color: #651f2b;
+    font-weight: bold;
+    padding: 12px;
+    background: #f8ece6;
+    border-radius: 8px;
+}
+
+/* BACK BUTTON */
+.home-btn {
+    display: block;
+    margin: 35px auto 0;
+    background: #3a2524;
+    padding: 13px 30px;
+    border-radius: 30px;
+}
+
+.home-btn:hover {
+    background: #a46a24;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(45, 17, 22, .95);
+    text-align: center;
+    padding: 22px;
+    color: #f2e6df;
+    font-size: 14px;
+}
+
+footer span {
+    color: #f5d58b;
+}
+
+/* MOBILE */
+@media(max-width: 650px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .container {
+        padding: 22px 16px;
+        width: 88%;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    .hero {
+        padding-top: 40px;
+    }
+
+    .timeline {
+        gap: 3px;
+    }
+
+    .timeline::before {
+        left: 15%;
+        right: 15%;
+    }
+
+    .step p {
+        font-size: 10px;
+    }
+
+    .circle {
+        width: 32px;
+        height: 32px;
+        line-height: 32px;
+        font-size: 13px;
+    }
+
+    .details {
+        padding: 15px;
+        font-size: 14px;
+    }
+}
+
+@media(max-width: 380px) {
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <h1>Patil Resto - Track Your Order</h1>
+<header>
+    <a href="index.html" class="logo">Patil Resto</a>
 
-    <div class="container">
+    <nav class="nav-links">
+        <a href="index.html">HOME</a>
+        <a href="menu.html">MENU</a>
+        <a href="dashboard.html">MY ACCOUNT</a>
+    </nav>
+</header>
 
-        <h2>Track Your Order</h2>
+<section class="hero">
+    <div class="tag">PATIL RESTO EXPERIENCE</div>
+    <h1>Track Your Order</h1>
+    <p>Your favourite food is on its way. Stay updated with every step!</p>
+</section>
 
-        <form id="trackForm">
-            <input
-                type="number"
-                id="orderId"
-                placeholder="Enter Order ID"
-                required
-            >
+<div class="container">
 
-            <button type="submit">Track Order</button>
-        </form>
+    <h2>Where Is Your Food?</h2>
+    <p class="subtitle">Enter your Order ID to see the latest order status.</p>
 
-        <div id="orderDetails"></div>
+    <form id="trackForm">
+        <input
+            type="number"
+            id="orderId"
+            placeholder="Enter Your Order ID"
+            required
+            min="1"
+        >
+        <button type="submit">Track Order</button>
+    </form>
 
-        <button class="home-btn" onclick="goHome()">
-            Back to Home
-        </button>
+    <div id="orderDetails"></div>
 
-    </div>
+    <button class="home-btn" onclick="goHome()">
+        ← Back to Home
+    </button>
 
-    <script>
+</div>
 
-        // Check customer login
-        let customerId = localStorage.getItem("customerId");
+<footer>
+    <p>© 2026 <span>Patil Resto</span>. All Rights Reserved.</p>
+    <p>Made with ❤️ for food lovers.</p>
+</footer>
 
-        if (!customerId) {
-            alert("Please login before tracking your order!");
-            window.location.href = "login.html";
+<script>
+
+// Check customer login
+let customerId = localStorage.getItem("customerId");
+
+if (!customerId) {
+    alert("Please login before tracking your order!");
+    window.location.href = "login.html";
+}
+
+// Track order form
+document.getElementById("trackForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let orderId = document.getElementById("orderId").value.trim();
+
+    if (!customerId) {
+        alert("Please login before tracking your order!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    if (!orderId || Number(orderId) <= 0) {
+        document.getElementById("orderDetails").innerHTML =
+            "<p class='message'>Please enter a valid Order ID.</p>";
+        return;
+    }
+
+    document.getElementById("orderDetails").innerHTML =
+        "<p class='message'>Loading your order details...</p>";
+
+    fetch("https://patil-resto-backend.onrender.com/api/orders/" + encodeURIComponent(orderId))
+
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Order not found. Please check your Order ID.");
         }
 
-        // Track order form
-        document.getElementById("trackForm").addEventListener("submit", function(event) {
+        return response.json();
 
-            event.preventDefault();
+    })
 
-            let orderId = document.getElementById("orderId").value;
+    .then(order => {
 
-            if (!customerId) {
-                alert("Please login before tracking your order!");
-                window.location.href = "login.html";
-                return;
-            }
+        if (!order) {
+            document.getElementById("orderDetails").innerHTML =
+                "<h3 class='message'>Order not found!</h3>";
+            return;
+        }
+
+        // Check whether this order belongs to logged-in customer
+        if (String(order.customerId) !== String(customerId)) {
 
             document.getElementById("orderDetails").innerHTML =
-                "<p class='message'>Loading order details...</p>";
+                "<h3 class='message'>You can only track your own orders!</h3>";
 
-            fetch("https://patil-resto-backend.onrender.com/api/orders/" + orderId)
-
-            .then(response => {
-
-                if (!response.ok) {
-                    throw new Error("Order not found");
-                }
-
-                return response.json();
-
-            })
-
-            .then(order => {
-
-                if (!order) {
-                    document.getElementById("orderDetails").innerHTML =
-                        "<h3 class='message'>Order not found!</h3>";
-                    return;
-                }
-
-                // Check whether this order belongs to logged-in customer
-                if (String(order.customerId) !== String(customerId)) {
-
-                    document.getElementById("orderDetails").innerHTML =
-                        "<h3 class='message'>You can only track your own orders!</h3>";
-
-                    return;
-                }
-
-                // Format order date
-                let orderDate = order.orderCreated
-                    ? new Date(order.orderCreated).toLocaleString()
-                    : "Not available";
-
-                // Display order details
-                document.getElementById("orderDetails").innerHTML = `
-
-                    <h2>Order Details</h2>
-
-                    <div class="details">
-
-                        <p><b>Order ID:</b> ${order.id}</p>
-
-                        <p><b>Customer Name:</b> ${order.customerName}</p>
-
-                        <p><b>Food Item:</b> ${order.foodItem}</p>
-
-                        <p><b>Quantity:</b> ${order.quantity}</p>
-
-                        <p><b>Payment Method:</b> ${order.paymentMethod}</p>
-
-                        <p><b>Order Status:</b>
-                            <span class="status">${order.status}</span>
-                        </p>
-
-                        <p><b>Order Date:</b> ${orderDate}</p>
-
-                    </div>
-
-                    <h2>Order Status</h2>
-
-                    <div class="timeline">
-
-                        <div class="step" id="pending">
-                            <div class="circle">1</div>
-                            <p>Pending</p>
-                        </div>
-
-                        <div class="step" id="preparing">
-                            <div class="circle">2</div>
-                            <p>Preparing</p>
-                        </div>
-
-                        <div class="step" id="delivered">
-                            <div class="circle">3</div>
-                            <p>Delivered</p>
-                        </div>
-
-                    </div>
-
-                `;
-
-                // Update timeline
-                let status = order.status
-                    ? order.status.toLowerCase()
-                    : "";
-
-                if (status === "pending") {
-                    document.getElementById("pending").classList.add("active");
-                }
-
-                else if (status === "preparing") {
-                    document.getElementById("pending").classList.add("active");
-                    document.getElementById("preparing").classList.add("active");
-                }
-
-                else if (status === "delivered") {
-                    document.getElementById("pending").classList.add("active");
-                    document.getElementById("preparing").classList.add("active");
-                    document.getElementById("delivered").classList.add("active");
-                }
-
-            })
-
-            .catch(error => {
-
-                document.getElementById("orderDetails").innerHTML =
-                    "<h3 class='message'>" + error.message + "</h3>";
-
-            });
-
-        });
-
-        // Automatically track order if order ID is passed in URL
-        let urlParams = new URLSearchParams(window.location.search);
-        let urlOrderId = urlParams.get("id");
-
-        if (urlOrderId && customerId) {
-
-            document.getElementById("orderId").value = urlOrderId;
-
-            document.getElementById("trackForm").dispatchEvent(
-                new Event("submit", { cancelable: true })
-            );
-
+            return;
         }
 
-        function goHome() {
-            window.location.href = "index.html";
+        // Format order date
+        let orderDate = order.orderCreated
+            ? new Date(order.orderCreated).toLocaleString()
+            : "Not available";
+
+        // Display order details
+        document.getElementById("orderDetails").innerHTML = `
+
+            <h2>Order Details</h2>
+
+            <div class="details">
+
+                <p><b>Order ID:</b> ${order.id}</p>
+
+                <p><b>Customer Name:</b> ${order.customerName}</p>
+
+                <p><b>Food Item:</b> ${order.foodItem}</p>
+
+                <p><b>Quantity:</b> ${order.quantity}</p>
+
+                <p><b>Payment Method:</b> ${order.paymentMethod}</p>
+
+                <p><b>Order Status:</b>
+                    <span class="status">${order.status || "Not available"}</span>
+                </p>
+
+                <p><b>Order Date:</b> ${orderDate}</p>
+
+            </div>
+
+            <h2 class="timeline-title">Order Progress</h2>
+
+            <div class="timeline">
+
+                <div class="step" id="pending">
+                    <div class="circle">1</div>
+                    <p>Pending</p>
+                </div>
+
+                <div class="step" id="preparing">
+                    <div class="circle">2</div>
+                    <p>Preparing</p>
+                </div>
+
+                <div class="step" id="delivered">
+                    <div class="circle">3</div>
+                    <p>Delivered</p>
+                </div>
+
+            </div>
+
+        `;
+
+        // Update timeline
+        let status = order.status
+            ? order.status.toLowerCase().trim()
+            : "";
+
+        if (status === "pending") {
+            document.getElementById("pending").classList.add("active");
         }
 
-    </script>
+        else if (status === "preparing") {
+            document.getElementById("pending").classList.add("active");
+            document.getElementById("preparing").classList.add("active");
+        }
+
+        else if (status === "delivered") {
+            document.getElementById("pending").classList.add("active");
+            document.getElementById("preparing").classList.add("active");
+            document.getElementById("delivered").classList.add("active");
+        }
+
+    })
+
+    .catch(error => {
+
+        document.getElementById("orderDetails").innerHTML =
+            "<h3 class='message'>" + error.message + "</h3>";
+
+    });
+
+});
+
+// Automatically track order if order ID is passed in URL
+let urlParams = new URLSearchParams(window.location.search);
+let urlOrderId = urlParams.get("id");
+
+if (urlOrderId && customerId) {
+
+    document.getElementById("orderId").value = urlOrderId;
+
+    document.getElementById("trackForm").dispatchEvent(
+        new Event("submit", { cancelable: true })
+    );
+
+}
+
+function goHome() {
+    window.location.href = "index.html";
+}
+
+</script>
 
 </body>
 </html>
